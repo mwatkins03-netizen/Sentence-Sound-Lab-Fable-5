@@ -123,6 +123,18 @@ body:not(.show-counts) .heat .wc{display:none}
 .system-cols .card li{margin-bottom:7px}
 
 /* ---------- library ---------- */
+.lib-acc{border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden}
+.lib-acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:17px 22px;flex-wrap:wrap}
+.lib-acc summary::-webkit-details-marker{display:none}
+.lib-acc summary:hover{background:var(--green-l)}
+.acc-strip{display:flex;width:48px;height:10px;border-radius:5px;overflow:hidden;flex:none}
+.acc-strip i{flex:1}
+.acc-title{font-family:var(--font-display);font-weight:700;font-size:20px;color:var(--forest)}
+.acc-sub{font-size:13px;color:var(--muted);flex:1;min-width:200px}
+.acc-count{font-size:12px;font-weight:700;color:var(--green);background:var(--green-l);border:1px solid #cfe3cf;border-radius:999px;padding:4px 12px;flex:none}
+.acc-chev{color:var(--muted);transition:transform .2s ease;flex:none}
+.lib-acc[open] .acc-chev{transform:rotate(180deg)}
+.lib-acc .authors{padding:4px 22px 22px}
 .authors{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .author-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:0;overflow:hidden;text-align:left;transition:transform .16s ease, box-shadow .16s ease;display:flex;flex-direction:column}
 .author-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
@@ -224,6 +236,21 @@ canvas#viz{width:100%;height:120px;display:block;border-radius:10px}
 .mini-viz canvas{width:100%;height:56px;display:block;border-radius:8px}
 .studio-note{font-size:12.5px;color:#9FBFA6;margin-top:14px}
 
+/* ---------- reading booth ---------- */
+.booth-shell{padding:26px 28px}
+.booth-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.booth-label{font-size:12px;font-weight:700;color:var(--muted)}
+#boothSource{border:1.5px solid var(--line);border-radius:10px;padding:9px 13px;background:var(--paper);font-family:var(--font-ui);font-size:14px;color:var(--ink)}
+#boothRec.rec-live{background:#A32E2E;border-color:#A32E2E;color:#FFF3F0;animation:recpulse 1.4s ease-in-out infinite}
+@keyframes recpulse{0%,100%{box-shadow:0 0 0 0 rgba(163,46,46,.35)}50%{box-shadow:0 0 0 9px rgba(163,46,46,0)}}
+.booth-heat{border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;margin:10px 0 14px;font-size:16px;line-height:2.05;background:var(--paper)}
+.heat.reading-now{box-shadow:0 0 0 2.5px #A32E2E}
+.pace-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
+.pace-chip{font-family:var(--font-ui);font-size:12px;font-weight:600;border-radius:10px;padding:6px 11px;border:1px solid var(--line);background:var(--paper-2);color:var(--ink)}
+.pace-chip .bandmark{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.pace-note{font-size:13.5px;color:var(--muted);margin:6px 0}
+.pace-note strong{color:var(--forest)}
+
 /* ---------- reflect ---------- */
 .reflect-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .reflect-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
@@ -282,6 +309,7 @@ canvas#viz{width:100%;height:120px;display:block;border-radius:10px}
       <a href="#library">The Library</a>
       <a href="#write">Your Writing</a>
       <a href="#studio">The Studio</a>
+      <a href="#booth">The Booth</a>
       <a href="#reflect">Reflect</a>
       <a class="cta" href="#export">Export</a>
     </div>
@@ -346,9 +374,41 @@ canvas#viz{width:100%;height:120px;display:block;border-radius:10px}
   <div class="wrap">
     <div class="sect-head">
       <h2>The <span class="mark mk2">Library</span> of Voices</h2>
-      <p>Eight public-domain passages, each with a different music. Open one to see its heat map, hear it played, and learn about the author — bios and portraits load live from Wikipedia, and every full text is free on Project Gutenberg.</p>
+      <p>Eighteen public-domain voices in three wings — fiction, poetry, and nonfiction. Open a wing, pick a voice, and see its heat map, hear it played, and meet the author: bios and portraits load live from Wikipedia, and every full text is free online.</p>
     </div>
-    <div class="authors" id="authorGrid"></div>
+
+    <details class="lib-acc" open>
+      <summary>
+        <span class="acc-strip" aria-hidden="true"><i style="background:#FFE08A"></i><i style="background:#A9D9F0"></i><i style="background:#BFE0A8"></i><i style="background:#F7B8C4"></i><i style="background:#F49B7A"></i></span>
+        <span class="acc-title">Fiction</span>
+        <span class="acc-sub">Novelists and storytellers — from Melville's crescendos to Hemingway's level beat</span>
+        <span class="acc-count">6 voices</span>
+        <span class="acc-chev" aria-hidden="true">▾</span>
+      </summary>
+      <div class="authors" id="grid-fiction"></div>
+    </details>
+
+    <details class="lib-acc">
+      <summary>
+        <span class="acc-strip" aria-hidden="true"><i style="background:#F49B7A"></i><i style="background:#F7B8C4"></i><i style="background:#BFE0A8"></i><i style="background:#A9D9F0"></i><i style="background:#FFE08A"></i></span>
+        <span class="acc-title">The Poets</span>
+        <span class="acc-sub">Where the sentence and the line make music together — breath, refrain, and dash</span>
+        <span class="acc-count">6 voices</span>
+        <span class="acc-chev" aria-hidden="true">▾</span>
+      </summary>
+      <div class="authors" id="grid-poetry"></div>
+    </details>
+
+    <details class="lib-acc">
+      <summary>
+        <span class="acc-strip" aria-hidden="true"><i style="background:#BFE0A8"></i><i style="background:#FFE08A"></i><i style="background:#F7B8C4"></i><i style="background:#F49B7A"></i><i style="background:#A9D9F0"></i></span>
+        <span class="acc-title">Nonfiction and Speeches</span>
+        <span class="acc-sub">True stories, arguments, and orations — rhythm doing the work of persuasion</span>
+        <span class="acc-count">6 voices</span>
+        <span class="acc-chev" aria-hidden="true">▾</span>
+      </summary>
+      <div class="authors" id="grid-nonfiction"></div>
+    </details>
 
     <div class="reading-room" id="readingRoom" aria-live="polite">
       <div class="room-shell">
@@ -485,6 +545,7 @@ canvas#viz{width:100%;height:120px;display:block;border-radius:10px}
         <div class="viz-wrap">
           <div class="viz-head">
             <button class="btn btn-solid btn-small" id="studioPlay" type="button">▶ Play current text</button>
+            <button class="btn btn-ghost btn-small" id="studioNarrate" type="button" style="border-color:#CFE3CF;color:#EAF3EA">🗣 Narrate it</button>
             <button class="btn btn-ghost btn-small" id="studioStop" type="button" style="border-color:#CFE3CF;color:#EAF3EA">■ Stop</button>
             <span class="nowplaying" id="nowPlaying">Nothing playing — the visualizer sleeps.</span>
           </div>
@@ -492,6 +553,34 @@ canvas#viz{width:100%;height:120px;display:block;border-radius:10px}
         </div>
         <p class="studio-note">All sound is synthesized live in your browser with the Web Audio API — nothing is downloaded, streamed, or sent anywhere. Use the Export section to save your composition as a real audio file.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="sect" id="booth">
+  <div class="wrap">
+    <div class="sect-head">
+      <h2>The <span class="mark mk4">Reading</span> Booth</h2>
+      <p>The truest tempo is a human voice — yours. Record yourself reading a passage aloud and tap the spacebar at the end of each sentence. Your recording replays with the heat map lighting sentence by sentence, and the Booth shows exactly where your pace rose and fell.</p>
+    </div>
+    <div class="card booth-shell">
+      <div class="booth-row">
+        <label class="booth-label" for="boothSource">Text to read</label>
+        <select id="boothSource"></select>
+        <span class="melody-line" id="boothCount"></span>
+      </div>
+      <div class="booth-row">
+        <button class="btn btn-solid btn-small" id="boothRec" type="button">● Record my reading</button>
+        <button class="btn btn-ghost btn-small" id="boothMark" type="button" disabled>Mark sentence — or press Space</button>
+        <button class="btn btn-ghost btn-small" id="boothStopBtn" type="button" disabled>■ Finish</button>
+        <button class="btn btn-ghost btn-small" id="boothPlay" type="button" disabled>▶ Play my reading</button>
+        <button class="btn btn-ghost btn-small" id="boothDl" type="button" disabled>⬇ Download audio</button>
+        <button class="btn btn-ghost btn-small" id="boothClear" type="button" disabled>Clear</button>
+      </div>
+      <p class="melody-line" id="boothStatus">Your microphone stays local: the recording never leaves this device, is never saved to disk unless you download it, and vanishes when you close the tab.</p>
+      <div class="passage-text booth-heat" id="boothHeat"></div>
+      <div id="boothPace"></div>
+      <audio id="boothAudio" class="visually-hidden"></audio>
     </div>
   </div>
 </section>
@@ -553,7 +642,7 @@ canvas#viz{width:100%;height:120px;display:block;border-radius:10px}
     <span class="disclosure-badge">✦ AI disclosure and student privacy — read below</span>
     <p><strong>Credit.</strong> The teaching principle behind this lab — vary your sentence lengths and the writing sings — comes from Gary Provost's classic craft lesson in "100 Ways to Improve Your Writing" (1985). Provost's estate is not affiliated with and is not responsible for this classroom adaptation. All Library passages are in the public domain, sourced from Project Gutenberg; author biographies and portraits load live from Wikipedia under their respective free licenses. The Studio's classical themes (Pachelbel, Beethoven, Bach, Dvořák, Grieg, Satie, and traditional melodies) are public-domain compositions, synthesized live in your browser — open scores are available on <a href="https://imslp.org" target="_blank" rel="noopener">IMSLP</a>.</p>
     <p><strong>AI disclosure.</strong> This interactive web adaptation was built for classroom use by <strong>Marc Watkins</strong>, University of Mississippi, with the help of an AI assistant (Claude); content reviewed by a human educator.</p>
-    <p><strong>Student privacy.</strong> No accounts, no analytics, no server. Your writing and reflections are stored only in your own browser and leave it only when you choose to export. The only network requests this page makes are to Wikipedia and Project Gutenberg for author information — your text is never sent.</p>
+    <p><strong>Student privacy.</strong> No accounts, no analytics, no server. Your writing and reflections are stored only in your own browser and leave it only when you choose to export. The only network requests this page makes are to Wikipedia and Project Gutenberg for author information — your text is never sent. The optional Reading Booth uses your microphone only while you record: audio lives in this browser tab's memory, is never uploaded or stored, and disappears when the tab closes unless you download it yourself. Narration uses your device's built-in voice.</p>
     <hr class="footer-rule">
     <p><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://marcwatkins.substack.com" target="_blank" rel="noopener">Rhetorica on Substack</a> · Built as a single HTML file — copy it, remix it, teach with it.</p>
   </div>
@@ -683,38 +772,82 @@ var DEMO_TEXT='Read this line out loud. Now read this one too. Hear how they bot
 
 /* ================= the Library ================= */
 var AUTHORS=[
- {id:'melville',name:'Herman Melville',years:'1819–1891',work:'Moby-Dick',year:1851,wiki:'Herman_Melville',guten:{id:2701,title:'Moby-Dick; or, The Whale'},preset:'classical',tone:'wistful',
+ {id:'melville',name:'Herman Melville',years:'1819–1891',work:'Moby-Dick',year:1851,wiki:'Herman_Melville',guten:{id:2701,title:'Moby-Dick; or, The Whale'},preset:'classical',tone:'wistful',cat:'fiction',
   bio:'American novelist and poet whose whaling epic Moby-Dick, ignored in his lifetime, is now read as one of the great American novels.',
   note:'Listen for the opening: a three-word Spark — then sentences that swell, clause upon clause, into full Crescendos. Melville makes the long sentence feel like the sea itself.',
   text:'Call me Ishmael. Some years ago—never mind how long precisely—having little or no money in my purse, and nothing particular to interest me on shore, I thought I would sail about a little and see the watery part of the world. It is a way I have of driving off the spleen and regulating the circulation. Whenever I find myself growing grim about the mouth; whenever it is a damp, drizzly November in my soul; whenever I find myself involuntarily pausing before coffin warehouses, and bringing up the rear of every funeral I meet; and especially whenever my hypos get such an upper hand of me, that it requires a strong moral principle to prevent me from deliberately stepping into the street, and methodically knocking people’s hats off—then, I account it high time to get to sea as soon as I can. This is my substitute for pistol and ball.'},
- {id:'poe',name:'Edgar Allan Poe',years:'1809–1849',work:'The Tell-Tale Heart',year:1843,wiki:'Edgar_Allan_Poe',guten:{id:2148,title:'The Works of Edgar Allan Poe, Volume 2'},preset:'minimal',tone:'suspenseful',
+ {id:'poe',name:'Edgar Allan Poe',years:'1809–1849',work:'The Tell-Tale Heart',year:1843,wiki:'Edgar_Allan_Poe',guten:{id:2148,title:'The Works of Edgar Allan Poe, Volume 2'},preset:'minimal',tone:'suspenseful',cat:'fiction',
   bio:'American writer and critic, master of the macabre short story and a central figure in Romanticism and early detective fiction.',
   note:'A nervous heartbeat in prose. Poe alternates frantic Sparks and Steps with sudden long rushes — the rhythm itself performs the narrator’s unraveling mind.',
   text:'True!—nervous—very, very dreadfully nervous I had been and am; but why will you say that I am mad? The disease had sharpened my senses—not destroyed—not dulled them. Above all was the sense of hearing acute. I heard all things in the heaven and in the earth. I heard many things in hell. How, then, am I mad? Hearken! and observe how healthily—how calmly I can tell you the whole story.\n\nIt is impossible to say how first the idea entered my brain; but once conceived, it haunted me day and night. Object there was none. Passion there was none. I loved the old man. He had never wronged me. He had never given me insult. For his gold I had no desire. I think it was his eye! yes, it was this!'},
- {id:'dickens',name:'Charles Dickens',years:'1812–1870',work:'A Tale of Two Cities',year:1859,wiki:'Charles_Dickens',guten:{id:98,title:'A Tale of Two Cities'},preset:'classical',tone:'passionate',
+ {id:'dickens',name:'Charles Dickens',years:'1812–1870',work:'A Tale of Two Cities',year:1859,wiki:'Charles_Dickens',guten:{id:98,title:'A Tale of Two Cities'},preset:'classical',tone:'passionate',cat:'fiction',
   bio:'The most celebrated English novelist of the Victorian era, famous for vivid characters, social criticism, and serialized epics.',
   note:'The most famous Crescendo in English literature: one enormous balanced sentence, a full paragraph long. Feel how its repeated two-beat phrases turn length into a drumline.',
   text:'It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness, it was the epoch of belief, it was the epoch of incredulity, it was the season of Light, it was the season of Darkness, it was the spring of hope, it was the winter of despair, we had everything before us, we had nothing before us, we were all going direct to Heaven, we were all going direct the other way—in short, the period was so far like the present period, that some of its noisiest authorities insisted on its being received, for good or for evil, in the superlative degree of comparison only.\n\nThere were a king with a large jaw and a queen with a plain face, on the throne of England; there were a king with a large jaw and a queen with a fair face, on the throne of France. In both countries it was clearer than crystal to the lords of the State preserves of loaves and fishes, that things in general were settled for ever.'},
- {id:'lincoln',name:'Abraham Lincoln',years:'1809–1865',work:'The Gettysburg Address',year:1863,wiki:'Abraham_Lincoln',guten:{id:4,title:'Lincoln’s Gettysburg Address'},readUrl:'https://en.wikisource.org/wiki/Gettysburg_Address',readLabel:'All five drafts on Wikisource',gutenLabel:'Full text on Project Gutenberg',note2:'This excerpt follows the Bliss copy — the version carved into the Lincoln Memorial.',preset:'classical',tone:'solemn',
+ {id:'lincoln',name:'Abraham Lincoln',years:'1809–1865',work:'The Gettysburg Address',year:1863,wiki:'Abraham_Lincoln',guten:{id:4,title:'Lincoln’s Gettysburg Address'},readUrl:'https://en.wikisource.org/wiki/Gettysburg_Address',readLabel:'All five drafts on Wikisource',gutenLabel:'Full text on Project Gutenberg',note2:'This excerpt follows the Bliss copy — the version carved into the Lincoln Memorial.',preset:'classical',tone:'solemn',cat:'nonfiction',
   bio:'Sixteenth president of the United States, who led the nation through the Civil War — and one of the great prose stylists of American public speech.',
   note:'Ten sentences, and almost every band used once. Notice the short middle sentence — a rest beat — before the final Crescendo gathers "of the people, by the people, for the people."',
   text:'Four score and seven years ago our fathers brought forth on this continent, a new nation, conceived in Liberty, and dedicated to the proposition that all men are created equal. Now we are engaged in a great civil war, testing whether that nation, or any nation so conceived and so dedicated, can long endure. We are met on a great battle-field of that war. We have come to dedicate a portion of that field, as a final resting place for those who here gave their lives that that nation might live. It is altogether fitting and proper that we should do this.\n\nBut, in a larger sense, we can not dedicate—we can not consecrate—we can not hallow—this ground. The brave men, living and dead, who struggled here, have consecrated it, far above our poor power to add or detract. The world will little note, nor long remember what we say here, but it can never forget what they did here. It is for us the living, rather, to be dedicated here to the unfinished work which they who fought here have thus far so nobly advanced. It is rather for us to be here dedicated to the great task remaining before us—that from these honored dead we take increased devotion to that cause for which they gave the last full measure of devotion—that we here highly resolve that these dead shall not have died in vain—that this nation, under God, shall have a new birth of freedom—and that government of the people, by the people, for the people, shall not perish from the earth.'},
- {id:'chopin',name:'Kate Chopin',years:'1850–1904',work:'The Story of an Hour',year:1894,wiki:'Kate_Chopin',guten:{id:160,title:'The Awakening, and Selected Short Stories'},readUrl:'https://en.wikisource.org/wiki/The_Story_of_an_Hour',readLabel:'Full story on Wikisource',gutenLabel:'More Chopin on Project Gutenberg',preset:'lofi',tone:'passionate',
+ {id:'chopin',name:'Kate Chopin',years:'1850–1904',work:'The Story of an Hour',year:1894,wiki:'Kate_Chopin',guten:{id:160,title:'The Awakening, and Selected Short Stories'},readUrl:'https://en.wikisource.org/wiki/The_Story_of_an_Hour',readLabel:'Full story on Wikisource',gutenLabel:'More Chopin on Project Gutenberg',preset:'lofi',tone:'passionate',cat:'fiction',
   bio:'American author of Louisiana Creole life whose frank stories of women’s inner lives made her a forerunner of twentieth-century feminist writing.',
   note:'Watch the Waves collapse into Sparks the moment feeling breaks through: "And yet she had loved him—sometimes. Often she had not. What did it matter!"',
   text:'There would be no one to live for her during those coming years; she would live for herself. There would be no powerful will bending hers in that blind persistence with which men and women believe they have a right to impose a private will upon a fellow-creature. A kind intention or a cruel intention made the act seem no less a crime as she looked upon it in that brief moment of illumination.\n\nAnd yet she had loved him—sometimes. Often she had not. What did it matter! What could love, the unsolved mystery, count for in face of this possession of self-assertion which she suddenly recognized as the strongest impulse of her being! “Free! Body and soul free!” she kept whispering.'},
- {id:'douglass',name:'Frederick Douglass',years:'1818–1895',work:'Narrative of the Life of Frederick Douglass',year:1845,wiki:'Frederick_Douglass',guten:{id:23,title:'Narrative of the Life of Frederick Douglass'},preset:'minimal',tone:'solemn',
+ {id:'douglass',name:'Frederick Douglass',years:'1818–1895',work:'Narrative of the Life of Frederick Douglass',year:1845,wiki:'Frederick_Douglass',guten:{id:23,title:'Narrative of the Life of Frederick Douglass'},preset:'minimal',tone:'solemn',cat:'nonfiction',
   bio:'Abolitionist, orator, and statesman who escaped slavery and became one of the most powerful voices in American history.',
   note:'Two moments from Chapter X. Short hammer-blows — "I was broken in body, soul, and spirit" — then the famous balanced turn: a slave made a man. Rhythm as argument.',
   text:'Mr. Covey succeeded in breaking me. I was broken in body, soul, and spirit. My natural elasticity was crushed, my intellect languished, the disposition to read departed, the cheerful spark that lingered about my eye died; the dark night of slavery closed in upon me; and behold a man transformed into a brute!\n\nI have already intimated that my condition was much worse, during the first six months of my stay at Mr. Covey’s, than in the last six. The circumstances leading to the change in Mr. Covey’s course toward me form an epoch in my humble history. You have seen how a man was made a slave; you shall see how a slave was made a man.'},
- {id:'woolf',name:'Virginia Woolf',years:'1882–1941',work:'Mrs Dalloway',year:1925,wiki:'Virginia_Woolf',guten:{id:71865,title:'Mrs. Dalloway'},preset:'jazz',tone:'playful',
+ {id:'woolf',name:'Virginia Woolf',years:'1882–1941',work:'Mrs Dalloway',year:1925,wiki:'Virginia_Woolf',guten:{id:71865,title:'Mrs. Dalloway'},preset:'jazz',tone:'playful',cat:'fiction',
   bio:'English modernist whose stream-of-consciousness novels remade what a sentence could hold — a founder of twentieth-century literary style.',
   note:'Exclamations two words long against sentences that spiral through memory. Woolf’s heat map flickers — "What a lark! What a plunge!" — like thought itself.',
   text:'Mrs. Dalloway said she would buy the flowers herself.\n\nFor Lucy had her work cut out for her. The doors would be taken off their hinges; Rumpelmayer’s men were coming. And then, thought Clarissa Dalloway, what a morning—fresh as if issued to children on a beach.\n\nWhat a lark! What a plunge! For so it had always seemed to her, when, with a little squeak of the hinges, which she could hear now, she had burst open the French windows and plunged at Bourton into the open air. How fresh, how calm, stiller than this of course, the air was in the early morning; like the flap of a wave; the kiss of a wave; chill and sharp and yet (for a girl of eighteen as she then was) solemn, feeling as she did, standing there at the open window, that something awful was about to happen; looking at the flowers, at the trees with the smoke winding off them and the rooks rising, falling; standing and looking until Peter Walsh said, “Musing among the vegetables?”—was that it?—“I prefer men to cauliflowers”—was that it?'},
- {id:'hemingway',name:'Ernest Hemingway',years:'1899–1961',work:'The Sun Also Rises',year:1926,wiki:'Ernest_Hemingway',guten:{id:67138,title:'The Sun Also Rises'},preset:'lofi',tone:'matterOfFact',
+ {id:'hemingway',name:'Ernest Hemingway',years:'1899–1961',work:'The Sun Also Rises',year:1926,wiki:'Ernest_Hemingway',guten:{id:67138,title:'The Sun Also Rises'},preset:'lofi',tone:'matterOfFact',cat:'fiction',
   bio:'American novelist and short-story writer whose stripped, declarative style — the "iceberg theory" — changed modern prose.',
   note:'The opposite pole from Dickens: almost everything is a Step or a Stride. Hemingway proves a quiet, even beat can be a deliberate style — but notice which sentences he lets run longer, and why.',
-  text:'The road came out from the shadow of the woods into the hot sun. Ahead was a river-valley. Beyond the river was a steep hill. There was a field of buckwheat on the hill. We saw a white house under some trees on the hillside. It was very hot and we stopped under some trees beside a dam that crossed the river.\n\nWhile I had him on, several trout had jumped at the falls. As soon as I baited up and dropped in again I hooked another and brought him in the same way. In a little while I had six. They were all about the same size. I laid them out, side by side, all their heads pointing the same way, and looked at them. They were beautifully colored and firm and hard from the cold water.'}
+  text:'The road came out from the shadow of the woods into the hot sun. Ahead was a river-valley. Beyond the river was a steep hill. There was a field of buckwheat on the hill. We saw a white house under some trees on the hillside. It was very hot and we stopped under some trees beside a dam that crossed the river.\n\nWhile I had him on, several trout had jumped at the falls. As soon as I baited up and dropped in again I hooked another and brought him in the same way. In a little while I had six. They were all about the same size. I laid them out, side by side, all their heads pointing the same way, and looked at them. They were beautifully colored and firm and hard from the cold water.'},
+
+ /* ---- The Poets' Wing ---- */
+ {id:'whitman',name:'Walt Whitman',years:'1819–1892',work:'Song of Myself',year:1855,wiki:'Walt_Whitman',guten:{id:1322,title:'Leaves of Grass'},preset:'classical',tone:'passionate',cat:'poetry',
+  bio:'American poet whose free-verse epic Leaves of Grass broke poetry open — long unmetered lines built on the rhythms of speech and breath.',
+  note:'Whitman abandoned meter for breath. Each stanza is one long exhale — sentences that spill across line after line. Read it aloud and you have to ride the tide.',
+  text:'I celebrate myself, and sing myself,\nAnd what I assume you shall assume,\nFor every atom belonging to me as good belongs to you.\n\nI loafe and invite my soul,\nI lean and loafe at my ease observing a spear of summer grass.\n\nMy tongue, every atom of my blood, form’d from this soil, this air,\nBorn here of parents born here from parents the same, and their parents the same,\nI, now thirty-seven years old in perfect health begin,\nHoping to cease not till death.'},
+ {id:'dickinson',name:'Emily Dickinson',years:'1830–1886',work:'Hope is the thing with feathers',year:1891,wiki:'Emily_Dickinson',guten:{id:12242,title:'Poems by Emily Dickinson, Three Series'},preset:'minimal',tone:'wistful',cat:'poetry',
+  bio:'Reclusive American poet whose nearly 1,800 compressed, dash-stitched poems were almost all published after her death — and changed poetry when they were.',
+  note:'In her manuscripts these lines were stitched together with dashes; her first editors tamed them into commas. Either way, the period barely exists — each stanza is a single held breath.',
+  text:'Hope is the thing with feathers\nThat perches in the soul,\nAnd sings the tune without the words,\nAnd never stops at all,\n\nAnd sweetest in the gale is heard;\nAnd sore must be the storm\nThat could abash the little bird\nThat kept so many warm.\n\nI’ve heard it in the chillest land,\nAnd on the strangest sea;\nYet, never, in extremity,\nIt asked a crumb of me.'},
+ {id:'hughes',name:'Langston Hughes',years:'1902–1967',work:'The Negro Speaks of Rivers',year:1921,wiki:'Langston_Hughes',guten:{id:74745,title:'The Weary Blues'},preset:'lofi',tone:'solemn',cat:'poetry',
+  bio:'Poet, novelist, and central figure of the Harlem Renaissance who built poems on the rhythms of blues, jazz, and Black American speech.',
+  note:'Short refrains anchor widening rivers of syntax. Watch the Mississippi sentence stretch longest of all — and then the poem returns, twice, to its deep quiet refrain.',
+  text:'I’ve known rivers:\nI’ve known rivers ancient as the world and older than the flow of human blood in human veins.\n\nMy soul has grown deep like the rivers.\n\nI bathed in the Euphrates when dawns were young.\nI built my hut near the Congo and it lulled me to sleep.\nI looked upon the Nile and raised the pyramids above it.\nI heard the singing of the Mississippi when Abe Lincoln went down to New Orleans, and I’ve seen its muddy bosom turn all golden in the sunset.\n\nI’ve known rivers:\nAncient, dusky rivers.\n\nMy soul has grown deep like the rivers.'},
+ {id:'millay',name:'Edna St. Vincent Millay',years:'1892–1950',work:'First Fig · Second Fig · Recuerdo',year:1920,wiki:'Edna_St._Vincent_Millay',guten:{id:4399,title:'A Few Figs from Thistles'},preset:'jazz',tone:'playful',cat:'poetry',
+  bio:'Pulitzer-winning American lyric poet, famous in the 1920s for wit, defiance, and perfectly tuned musical lines.',
+  note:'Three tiny poems with entirely different pulses. "First Fig" is one defiant breath; "Recuerdo" rocks back and forth, back and forth, like the ferry it rides all night.',
+  text:'My candle burns at both ends;\nIt will not last the night;\nBut ah, my foes, and oh, my friends—\nIt gives a lovely light!\n\nSafe upon the solid rock the ugly houses stand:\nCome and see my shining palace built upon the sand!\n\nWe were very tired, we were very merry—\nWe had gone back and forth all night on the ferry.\nIt was bare and bright, and smelled like a stable—\nBut we looked into a fire, we leaned across a table,\nWe lay on a hill-top underneath the moon;\nAnd the whistles kept blowing, and the dawn came soon.'},
+ {id:'shakespeare',name:'William Shakespeare',years:'1564–1616',work:'Sonnet 18',year:1609,wiki:'William_Shakespeare',guten:{id:1041,title:'Shakespeare’s Sonnets'},preset:'classical',tone:'wistful',cat:'poetry',
+  bio:'English playwright and poet — the sonnets compress argument, image, and music into fourteen lines apiece.',
+  note:'One eight-word question — then a single sentence that takes the entire rest of the sonnet to answer it. Fourteen lines, two sentences, one long crescendo.',
+  text:'Shall I compare thee to a summer’s day?\nThou art more lovely and more temperate:\nRough winds do shake the darling buds of May,\nAnd summer’s lease hath all too short a date:\nSometime too hot the eye of heaven shines,\nAnd often is his gold complexion dimm’d,\nAnd every fair from fair sometime declines,\nBy chance, or nature’s changing course untrimm’d:\nBut thy eternal summer shall not fade,\nNor lose possession of that fair thou ow’st,\nNor shall death brag thou wander’st in his shade,\nWhen in eternal lines to time thou grow’st,\nSo long as men can breathe, or eyes can see,\nSo long lives this, and this gives life to thee.'},
+ {id:'dunbar',name:'Paul Laurence Dunbar',years:'1872–1906',work:'We Wear the Mask',year:1895,wiki:'Paul_Laurence_Dunbar',guten:{id:18338,title:'The Complete Poems of Paul Laurence Dunbar'},preset:'minimal',tone:'solemn',cat:'poetry',
+  bio:'One of the first Black American poets to gain national fame, writing in both dialect verse and formal lyric.',
+  note:'The stanzas roll long — but the refrain cuts back again and again: four words carrying all the weight. Rhythm as armor. Hear how the final refrain lands with an exclamation.',
+  text:'We wear the mask that grins and lies,\nIt hides our cheeks and shades our eyes,—\nThis debt we pay to human guile;\nWith torn and bleeding hearts we smile,\nAnd mouth with myriad subtleties.\n\nWhy should the world be over-wise,\nIn counting all our tears and sighs?\nNay, let them only see us, while\nWe wear the mask.\n\nWe smile, but, O great Christ, our cries\nTo thee from tortured souls arise.\nWe sing, but oh the clay is vile\nBeneath our feet, and long the mile;\nBut let the world dream otherwise,\nWe wear the mask!'},
+
+ /* ---- The Nonfiction Wing (Lincoln and Douglass live here too) ---- */
+ {id:'thoreau',name:'Henry David Thoreau',years:'1817–1862',work:'Walden',year:1854,wiki:'Henry_David_Thoreau',guten:{id:205,title:'Walden, and On The Duty Of Civil Disobedience'},preset:'minimal',tone:'solemn',cat:'nonfiction',
+  bio:'American essayist and naturalist who spent two years in a cabin at Walden Pond and turned the experiment into a founding text of American nature writing.',
+  note:'Three sentences, each a longer wave than the last — Thoreau builds his whole creed as one rising tide. Read it aloud and find where you are forced to breathe.',
+  text:'I went to the woods because I wished to live deliberately, to front only the essential facts of life, and see if I could not learn what it had to teach, and not, when I came to die, discover that I had not lived. I did not wish to live what was not life, living is so dear; nor did I wish to practise resignation, unless it was quite necessary. I wanted to live deep and suck out all the marrow of life, to live so sturdily and Spartan-like as to put to rout all that was not life, to cut a broad swath and shave close, to drive life into a corner, and reduce it to its lowest terms, and, if it proved to be mean, why then to get the whole and genuine meanness of it, and publish its meanness to the world; or if it were sublime, to know it by experience, and be able to give a true account of it in my next excursion.'},
+ {id:'keller',name:'Helen Keller',years:'1880–1968',work:'The Story of My Life',year:1903,wiki:'Helen_Keller',guten:{id:2397,title:'The Story of My Life'},preset:'classical',tone:'passionate',cat:'nonfiction',
+  bio:'Author, lecturer, and activist who lost sight and hearing at nineteen months — her memoir recounts the moment language reached her.',
+  note:'Steady Strides walk you down the path to the well-house — then feel the rhythm quicken, comma by comma, at the exact moment language arrives: "light, hope, joy, set it free!"',
+  text:'We walked down the path to the well-house, attracted by the fragrance of the honeysuckle with which it was covered. Some one was drawing water and my teacher placed my hand under the spout. As the cool stream gushed over one hand she spelled into the other the word water, first slowly, then rapidly. I stood still, my whole attention fixed upon the motions of her fingers. Suddenly I felt a misty consciousness as of something forgotten—a thrill of returning thought; and somehow the mystery of language was revealed to me. I knew then that “w-a-t-e-r” meant the wonderful cool something that was flowing over my hand. That living word awakened my soul, gave it light, hope, joy, set it free!'},
+ {id:'twain',name:'Mark Twain',years:'1835–1910',work:'Life on the Mississippi',year:1883,wiki:'Mark_Twain',guten:{id:245,title:'Life on the Mississippi'},preset:'jazz',tone:'playful',cat:'nonfiction',
+  bio:'Steamboat pilot turned America’s most famous humorist — his memoir of learning the river is a masterclass in the long comic sentence.',
+  note:'A five-word Spark opens the door, then Twain rides one metaphor — the river as a book — through four widening sentences. Notice how "never" keeps the long ones swinging.',
+  text:'It turned out to be true. The face of the water, in time, became a wonderful book—a book that was a dead language to the uneducated passenger, but which told its mind to me without reserve, delivering its most cherished secrets as clearly as if it uttered them with a voice. And it was not a book to be read once and thrown aside, for it had a new story to tell every day. Throughout the long twelve hundred miles there was never a page that was void of interest, never one that you could leave unread without loss, never one that you would want to skip, thinking you could find higher enjoyment in some other thing. There never was so wonderful a book written by man; never one whose interest was so absorbing, so unflagging, so sparkingly renewed with every reperusal.'},
+ {id:'darwin',name:'Charles Darwin',years:'1809–1882',work:'On the Origin of Species',year:1859,wiki:'Charles_Darwin',guten:{id:1228,title:'On the Origin of Species'},preset:'classical',tone:'solemn',cat:'nonfiction',
+  bio:'English naturalist whose theory of evolution by natural selection reshaped biology — and whose closing paragraph is one of the most famous in science.',
+  note:'The final page of the Origin: two great waves. Hear the last sentence hold its breath through clause after clause before landing, at last, on a single word — "evolved."',
+  text:'It is interesting to contemplate an entangled bank, clothed with many plants of many kinds, with birds singing on the bushes, with various insects flitting about, and with worms crawling through the damp earth, and to reflect that these elaborately constructed forms, so different from each other, and dependent on each other in so complex a manner, have all been produced by laws acting around us.\n\nThere is grandeur in this view of life, with its several powers, having been originally breathed into a few forms or into one; and that, whilst this planet has gone cycling on according to the fixed law of gravity, from so simple a beginning endless forms most beautiful and most wonderful have been, and are being, evolved.'}
 ];
 
 /* ================= Wikipedia + Gutenberg panels ================= */
@@ -819,6 +952,32 @@ var TONES={
 /* deterministic "human" jitter so live playback and the WAV render match exactly */
 function jit(seed){var x=Math.sin(seed*12.9898)*43758.5453;return (x-Math.floor(x))-0.5;}
 
+/* ============ speech pacing: the music follows a voice, not a metronome ============
+   Every word's note lasts as long as the word takes to say (syllable-weighted),
+   and mid-sentence punctuation — commas, dashes, ellipses — inserts real breath. */
+function syllables(w){
+  w=w.toLowerCase().replace(/[^a-zà-ÿ]/g,'');
+  if(!w)return 1;
+  var m=w.match(/[aeiouyà-ÿ]+/g),n=m?m.length:1;
+  if(/e$/.test(w)&&n>1&&!/[aeiouy]e$/.test(w))n--;   // silent e
+  return Math.max(1,n);
+}
+function speechTokens(text){
+  var out=[];
+  (String(text).match(/\S+/g)||[]).forEach(function(tok){
+    var parts=tok.split(/[—–]+/).filter(function(p){return /[A-Za-zÀ-ÿ0-9]/.test(p);});
+    if(!parts.length)return;
+    parts.forEach(function(p,i){
+      var pause=0;
+      if(i<parts.length-1)pause=1;                                   // dash inside "True!—nervous"
+      else if(/(\.\.\.|…)["'”’)\]]*$/.test(p))pause=2;               // ellipsis trails
+      else if(/[,;:]["'”’)\]]*$/.test(p))pause=1;                    // comma / semicolon breath
+      out.push({syl:syllables(p),pause:pause});
+    });
+  });
+  return out;
+}
+
 /* auto-detect a reading tone from the text's own punctuation and rhythm */
 function detectTone(analysis,rawText){
   var st=analysis.stats;
@@ -899,14 +1058,17 @@ function buildScore(analysis,s,tone){
       var start=t;
       var ARP=[0,2,4,2,5,4,2,0];
       var bassAt=t;
-      for(var w=0;w<n;w++){
-        var dt=rubatoDt(step,tone,band,w,n);
+      var toks=speechTokens(sent.text),tn=toks.length||n;
+      for(var w=0;w<tn;w++){
+        var tok=toks[w]||{syl:1,pause:0};
+        var dt=rubatoDt(step*(0.42+0.38*tok.syl),tone,band,w,tn);   // a word lasts as long as it takes to say
         var tw=t+((w%2)?step*swing*0.6:0)+jit(sent.idx*131+w)*2*tone.jitter;
         var deg=baseDeg+ARP[w%ARP.length]+Math.floor(w/10);
-        var isLast=(w===n-1);
+        var isLast=(w===tn-1);
         events.push({type:'note',t:Math.max(0.02,tw),freq:midiToFreq(degToMidi(deg)+tone.octave),
-          dur:(isLast?dt*2.2:dt*0.92)*tone.artic,vel:toneVel(tone,band,w,n)});
+          dur:(isLast?dt*2.2:dt*0.92)*tone.artic,vel:toneVel(tone,band,w,tn)});
         t+=dt;
+        if(tok.pause&&!isLast)t+=step*0.45*tone.gapS*tok.pause;     // breath at commas, dashes, ellipses
       }
       events.push({type:'bass',t:bassAt,freq:midiToFreq(degToMidi(Math.max(0,baseDeg-7))-12+tone.octave),dur:Math.min(t-bassAt,12*step),vel:.5});
       t+=sentenceGap(step,tone,sent.idx);
@@ -941,14 +1103,18 @@ function buildMelodyScore(analysis,s,mel,step,tone){
       if(band<=1&&prevBand>=4)t+=1.5*step;             // the "Then silence." pause
       var start=t,bassAt=t;
       var bsemi=mel.bass[si%mel.bass.length];si++;
-      for(var w=0;w<n;w++){
+      var toks=speechTokens(sent.text),tn=toks.length||n;
+      for(var w=0;w<tn;w++){
         var note=mel.notes[mi%mel.notes.length];mi++;
-        var dt=rubatoDt(note[1]*step,tone,band,w,n);
+        var tok=toks[w]||{syl:1,pause:0};
+        // pitch comes from the score; duration comes from the voice (a hint of the tune's rhythm kept)
+        var dt=rubatoDt(step*(0.42+0.38*tok.syl)*(0.8+0.1*note[1]),tone,band,w,tn);
         var tw=t+jit(sent.idx*131+w)*2*tone.jitter;
-        var isLast=(w===n-1);
+        var isLast=(w===tn-1);
         events.push({type:'note',t:Math.max(0.02,tw),freq:midiToFreq(rm+note[0]+tone.octave),
-          dur:(isLast?dt*1.8:dt*0.95)*tone.artic,vel:toneVel(tone,band,w,n)});
+          dur:(isLast?dt*1.8:dt*0.95)*tone.artic,vel:toneVel(tone,band,w,tn)});
         t+=dt;
+        if(tok.pause&&!isLast)t+=step*0.45*tone.gapS*tok.pause;     // breath at commas, dashes, ellipses
       }
       events.push({type:'bass',t:bassAt,freq:midiToFreq(rm+bsemi-12+tone.octave),dur:Math.min(t-bassAt,16*step),vel:.5});
       t+=sentenceGap(step,tone,sent.idx);
@@ -1054,6 +1220,8 @@ function buildGraph(ctx,vol,withAnalyser,wet){
 /* ================= live playback controller ================= */
 var live={ctx:null,graph:null,bus:null,playing:false,raf:0,spans:[],prefix:'',start:0,total:0,lastIdx:-1};
 function stopPlayback(){
+  if(typeof stopNarration==='function')stopNarration();
+  if(typeof boothStopAll==='function')boothStopAll();
   if(live.bus){try{live.bus.gain.setTargetAtTime(0.0001,live.ctx.currentTime,0.03);}catch(e){}
     (function(b){setTimeout(function(){try{b.disconnect();}catch(e){}},200);})(live.bus);live.bus=null;}
   if(live.raf)cancelAnimationFrame(live.raf);
@@ -1099,6 +1267,55 @@ function tickPlayback(){
   live.raf=requestAnimationFrame(tickPlayback);
 }
 
+/* ================= narrator: the browser's own voice reads, music follows ================= */
+var narration={active:false,prefix:'',utts:[]};
+function stopNarration(){
+  if(!narration.active&&!narration.utts.length)return;
+  narration.active=false;narration.utts=[];
+  try{window.speechSynthesis&&speechSynthesis.cancel();}catch(e){}
+  clearPlayingMarks();
+}
+function narrateTrack(track){
+  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){toast('This browser has no built-in voice — try the synth play instead.');return;}
+  stopPlayback();stopNarration();
+  if(!track||!track.analysis.flat.length){toast('Nothing to narrate yet — add some sentences first.');return;}
+  if(!live.ctx){live.ctx=new (window.AudioContext||window.webkitAudioContext)();}
+  if(live.ctx.state==='suspended')live.ctx.resume();
+  if(!live.graph)live.graph=buildGraph(live.ctx,settings().vol,true);
+  var tr=resolveTone(track);
+  live.graph.wetGain.gain.value=tr.prof.wet;
+  var RATES={passionate:1.12,matterOfFact:1.0,solemn:0.8,suspenseful:0.88,wistful:0.85,playful:1.15};
+  var rate=RATES[tr.key]||1;
+  narration.active=true;narration.prefix=track.prefix;
+  miniViz.mount(track.prefix);
+  var sents=track.analysis.flat,rm=rootMidi(settings().root);
+  sents.forEach(function(s,i){
+    var u=new SpeechSynthesisUtterance(s.text);
+    u.rate=rate;
+    u.pitch=tr.key==='solemn'?0.85:tr.key==='playful'?1.15:1;
+    u.onstart=function(){
+      if(!narration.active)return;
+      clearPlayingMarks();
+      var span=document.getElementById(track.prefix+'-s'+s.idx);
+      if(span)span.classList.add('playing');
+      live.lastIdx=s.idx;
+      /* a soft chord under the voice, pitched by the sentence's band */
+      var base=rm-12+(s.band-1)*-2;
+      var estDur=Math.max(1,(s.words*0.36)/rate);
+      scheduleEvent(live.ctx,live.graph.master,live.graph.wet,{type:'bass',t:0.02,freq:midiToFreq(base),dur:estDur,vel:.45},live.ctx.currentTime,'pad');
+      drawViz();
+    };
+    u.onend=function(){
+      if(i===sents.length-1&&narration.active){stopNarration();drawIdleViz();
+        var np=document.getElementById('nowPlaying');if(np)np.textContent='Nothing playing — the visualizer sleeps.';}
+    };
+    narration.utts.push(u);
+    speechSynthesis.speak(u);
+  });
+  var howNote=tr.how==='auto'?' (auto — '+tr.why+')':tr.how==='suggested'?' (suggested)':'';
+  var np=document.getElementById('nowPlaying');if(np)np.textContent='Narrating: '+track.label+' · read '+tr.prof.adv+howNote;
+}
+
 /* ================= visualizer ================= */
 var VIZ_COLORS=['#FFE08A','#A9D9F0','#BFE0A8','#F7B8C4','#F49B7A'];
 /* the travelling mini-visualizer: one shared element, mounted above whichever passage is playing */
@@ -1111,6 +1328,7 @@ var miniViz=(function(){
       if(prefix==='room')anchor=document.getElementById('roomPassage');
       else if(prefix==='my')anchor=document.getElementById('myHeat');
       else if(prefix==='demo')anchor=document.getElementById('demoText');
+      else if(prefix==='booth')anchor=document.getElementById('boothHeat');
       if(!anchor){this.unmount();return;}
       anchor.parentNode.insertBefore(wrap,anchor);
       wrap.classList.add('on');
@@ -1177,6 +1395,180 @@ function encodeWavBlob(buf){
   return new Blob([ab],{type:'audio/wav'});
 }
 
+/* ================= the reading booth: record a real voice, sync it to the map ================= */
+var booth={rec:null,stream:null,chunks:[],url:null,blob:null,marks:[],t0:0,recording:false,
+  analysis:null,label:'',raw:'',bounds:null,duration:0,srcNode:null,raf:0,playing:false,how:''};
+var boothReport=null;
+function boothEl(id){return document.getElementById(id);}
+function boothStatus(msg){boothEl('boothStatus').textContent=msg;}
+function boothButtons(st){ // st: idle | armed | recording | ready
+  boothEl('boothRec').disabled=(st==='recording');
+  boothEl('boothRec').classList.toggle('rec-live',st==='recording');
+  boothEl('boothRec').textContent=st==='recording'?'● Recording…':'● Record my reading';
+  boothEl('boothMark').disabled=(st!=='recording');
+  boothEl('boothStopBtn').disabled=(st!=='recording');
+  boothEl('boothPlay').disabled=(st!=='ready');
+  boothEl('boothDl').disabled=(st!=='ready');
+  boothEl('boothClear').disabled=(st==='idle');
+}
+function boothSetSource(){
+  boothClear(true);
+  var v=boothEl('boothSource').value,text,label;
+  if(v==='demo'){text=DEMO_TEXT;label='The demo paragraph';}
+  else if(v==='mine'){text=state.text;label=(state.name||'My')+' writing';}
+  else{var a=AUTHORS.filter(function(x){return x.id===v;})[0];text=a?a.text:'';label=a?(a.name+' — '+a.work):'';}
+  booth.analysis=analyze(text||'');booth.label=label;booth.raw=text||'';
+  renderHeat(booth.analysis,boothEl('boothHeat'),'booth');
+  var n=booth.analysis.flat.length;
+  boothEl('boothCount').textContent=n?(n+' sentences — read aloud, tapping Space at the end of each.'):'No sentences yet — write something in Your Writing first.';
+  boothEl('boothRec').disabled=!n;
+}
+function boothGuide(){
+  document.querySelectorAll('.heat.reading-now').forEach(function(el){el.classList.remove('reading-now');});
+  var cur=booth.analysis.flat[booth.marks.length];
+  if(cur&&booth.recording){var span=document.getElementById('booth-s'+cur.idx);if(span)span.classList.add('reading-now');}
+}
+function boothRecord(){
+  if(booth.recording)return;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){
+    boothStatus('This browser cannot record audio — try Chrome, Edge, Safari, or Firefox.');return;
+  }
+  stopPlayback();boothClear(true);
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    booth.stream=stream;booth.chunks=[];
+    booth.rec=new MediaRecorder(stream);
+    booth.rec.ondataavailable=function(e){if(e.data&&e.data.size)booth.chunks.push(e.data);};
+    booth.rec.onstop=boothFinish;
+    booth.rec.start();
+    booth.recording=true;booth.marks=[];booth.t0=performance.now();
+    boothButtons('recording');
+    boothStatus('Recording. Read naturally — tap Space (or the Mark button) at the end of every sentence. The red ring shows the sentence you are on.');
+    boothGuide();
+  }).catch(function(){
+    boothStatus('Microphone permission was declined — the Booth needs it only while you record, and nothing leaves this device.');
+  });
+}
+function boothMark(){
+  if(!booth.recording)return;
+  var n=booth.analysis.flat.length;
+  booth.marks.push((performance.now()-booth.t0)/1000);
+  boothEl('boothCount').textContent=booth.marks.length+' of '+n+' sentences marked';
+  boothGuide();
+  if(booth.marks.length>=n)boothStopRec();
+}
+function boothStopRec(){
+  if(booth.rec&&booth.rec.state!=='inactive')booth.rec.stop();
+  if(booth.stream)booth.stream.getTracks().forEach(function(t){t.stop();});
+  booth.recording=false;
+  document.querySelectorAll('.heat.reading-now').forEach(function(el){el.classList.remove('reading-now');});
+}
+function boothFinish(){
+  booth.blob=new Blob(booth.chunks,{type:(booth.rec&&booth.rec.mimeType)||'audio/webm'});
+  if(booth.url)URL.revokeObjectURL(booth.url);
+  booth.url=URL.createObjectURL(booth.blob);
+  boothEl('boothAudio').src=booth.url;
+  if(!live.ctx)live.ctx=new (window.AudioContext||window.webkitAudioContext)();
+  booth.blob.arrayBuffer().then(function(ab){
+    return new Promise(function(res,rej){live.ctx.decodeAudioData(ab,res,rej);});
+  }).then(function(buf){
+    booth.duration=buf.duration;
+    boothComputeBounds(buf);
+    boothButtons('ready');
+    boothStatus('Recorded '+booth.duration.toFixed(1)+'s · sentence boundaries '+booth.how+'. Press play to hear your reading light the heat map.');
+    boothPaceRender();
+  }).catch(function(){
+    booth.duration=0;boothButtons('ready');
+    boothStatus('Recorded, but this browser could not analyze the audio — playback works; the pace report is unavailable.');
+  });
+}
+function silenceBounds(buf,n){
+  var ch=buf.getChannelData(0),sr=buf.sampleRate,frame=Math.floor(sr*0.02),rms=[];
+  for(var i=0;i+frame<ch.length;i+=frame){var s=0;for(var j=i;j<i+frame;j+=4)s+=ch[j]*ch[j];rms.push(Math.sqrt(s/(frame/4)));}
+  var max=Math.max.apply(null,rms);if(!max)return null;
+  var thr=max*0.12,gaps=[],start=-1;
+  for(var k=0;k<rms.length;k++){
+    if(rms[k]<thr){if(start<0)start=k;}
+    else if(start>=0){var len=k-start;if(len>=15&&start>5)gaps.push({t:(start+len/2)*0.02,len:len});start=-1;}
+  }
+  if(gaps.length<n-1)return null;
+  gaps.sort(function(a,b){return b.len-a.len;});
+  var picks=gaps.slice(0,n-1).map(function(g){return g.t;}).sort(function(a,b){return a-b;});
+  picks.push(buf.duration);
+  return picks;
+}
+function boothComputeBounds(buf){
+  var n=booth.analysis.flat.length,d=booth.duration;
+  var marks=booth.marks.filter(function(m){return m>0.15&&m<d+2;}).map(function(m){return Math.min(m,d);});
+  if(marks.length>=n){booth.bounds=marks.slice(0,n);booth.bounds[n-1]=d;booth.how='marked by you';return;}
+  if(marks.length===n-1){booth.bounds=marks.concat([d]);booth.how='marked by you';return;}
+  var s=silenceBounds(buf,n);
+  if(s){booth.bounds=s;booth.how='estimated from your pauses';return;}
+  var total=booth.analysis.stats.words,cum=0;
+  booth.bounds=booth.analysis.flat.map(function(x){cum+=x.words;return d*cum/total;});
+  booth.how='estimated from sentence lengths';
+}
+function boothPlay(){
+  var audio=boothEl('boothAudio');
+  if(!booth.url)return;
+  stopPlayback();
+  if(!live.ctx)live.ctx=new (window.AudioContext||window.webkitAudioContext)();
+  if(live.ctx.state==='suspended')live.ctx.resume();
+  if(!live.graph)live.graph=buildGraph(live.ctx,settings().vol,true);
+  if(!booth.srcNode){try{booth.srcNode=live.ctx.createMediaElementSource(audio);booth.srcNode.connect(live.graph.master);}catch(e){}}
+  audio.currentTime=0;audio.play();
+  booth.playing=true;miniViz.mount('booth');
+  var np=document.getElementById('nowPlaying');if(np)np.textContent='Playing your reading: '+booth.label;
+  function tick(){
+    if(!booth.playing)return;
+    var t=audio.currentTime,idx=-1;
+    for(var i=0;i<booth.bounds.length;i++){if(t<booth.bounds[i]){idx=booth.analysis.flat[i].idx;break;}}
+    clearPlayingMarks();
+    if(idx>=0){var span=document.getElementById('booth-s'+idx);if(span)span.classList.add('playing');live.lastIdx=idx;}
+    drawViz();
+    if(audio.ended){boothStopAll();return;}
+    booth.raf=requestAnimationFrame(tick);
+  }
+  tick();
+}
+function boothStopAll(){
+  if(booth.playing){try{boothEl('boothAudio').pause();}catch(e){}booth.playing=false;}
+  if(booth.raf){cancelAnimationFrame(booth.raf);booth.raf=0;}
+}
+function boothClear(keepStatus){
+  boothStopAll();
+  if(booth.recording)boothStopRec();
+  if(booth.url){URL.revokeObjectURL(booth.url);booth.url=null;}
+  booth.blob=null;booth.marks=[];booth.bounds=null;booth.duration=0;boothReport=null;
+  if(boothEl('boothPace'))boothEl('boothPace').innerHTML='';
+  boothButtons('idle');
+  if(!keepStatus)boothStatus('Cleared. Your microphone is off and the recording is gone.');
+}
+function boothPaceRender(){
+  if(!booth.bounds||!booth.duration)return;
+  var flat=booth.analysis.flat,rows=[],prev=0;
+  flat.forEach(function(s,i){
+    var dur=Math.max(0.2,booth.bounds[i]-prev);prev=booth.bounds[i];
+    rows.push({i:i+1,words:s.words,band:s.band,sec:dur,wpm:Math.round(s.words/dur*60)});
+  });
+  var totalWords=booth.analysis.stats.words,avg=Math.round(totalWords/booth.duration*60);
+  var longs=rows.filter(function(r){return r.band>=4;}),shorts=rows.filter(function(r){return r.band<=2;});
+  var mean=function(a){return a.length?Math.round(a.reduce(function(x,r){return x+r.wpm;},0)/a.length):0;};
+  var lw=mean(longs),sw=mean(shorts);
+  var slowest=rows.slice().sort(function(a,b){return a.wpm-b.wpm;})[0];
+  var chips=rows.map(function(r){
+    var b=BANDS[r.band-1];
+    return '<span class="pace-chip"><span class="bandmark" style="background:'+b.bg+'"></span>#'+r.i+' · '+r.words+'w · '+r.sec.toFixed(1)+'s · <b>'+r.wpm+' wpm</b></span>';
+  }).join('');
+  var notes='<p class="pace-note">Overall: <strong>'+avg+' words per minute</strong> across '+booth.duration.toFixed(1)+' seconds ('+booth.how+').</p>';
+  if(lw&&sw){
+    notes+='<p class="pace-note">Long sentences: ~'+lw+' wpm · short sentences: ~'+sw+' wpm — '+
+      (sw<lw*0.92?'you slowed down and let the short ones land. That rise and fall is the music.':'try giving the short sentences more room: a breath before, a beat after. Let the Sparks land.')+'</p>';
+  }
+  if(slowest)notes+='<p class="pace-note">Your slowest moment was sentence #'+slowest.i+' ('+slowest.wpm+' wpm) — is that where the weight of the passage lives?</p>';
+  boothEl('boothPace').innerHTML='<div class="pace-chips">'+chips+'</div>'+notes;
+  boothReport={label:booth.label,how:booth.how,total:booth.duration,avg:avg,rows:rows};
+}
+
 /* ================= the exported report ================= */
 var REFLECT_PROMPTS=[
  ['Reading like a musician','Which Library passage surprised you most when you heard it played? What did the music reveal about that writer’s style that silent reading hid?'],
@@ -1233,6 +1625,13 @@ function buildReportHTML(){
    '<h2>My writing, painted by sentence length</h2>'+(st.count?heatHTMLInline(a,15):'<p style="color:#5F7266">(no writing yet)</p>')+
    '<h2>The numbers</h2>'+statRow+hist+(st.count?'<p style="font-weight:600;color:#12351F">Reading: '+escHTML(st.verdict)+'</p>':'')+
    '<h2>My soundtrack settings</h2><p style="font-size:13.5px;color:#5F7266">'+music+'</p>'+
+   (boothReport?
+     '<h2>My read-aloud pace</h2><p style="font-size:13px;color:#5F7266">'+escHTML(boothReport.label)+' · '+boothReport.total.toFixed(1)+' seconds · '+boothReport.avg+' wpm overall · boundaries '+escHTML(boothReport.how)+'. (The recording itself stays on the student’s device.)</p>'+
+     '<table style="border-collapse:collapse;width:100%;margin:10px 0;font-size:12px"><tr>'+
+     '<th style="border:1px solid #E3DCC8;padding:6px 8px;background:#F3EEDD">Sentence</th><th style="border:1px solid #E3DCC8;padding:6px 8px;background:#F3EEDD">Band</th><th style="border:1px solid #E3DCC8;padding:6px 8px;background:#F3EEDD">Words</th><th style="border:1px solid #E3DCC8;padding:6px 8px;background:#F3EEDD">Seconds</th><th style="border:1px solid #E3DCC8;padding:6px 8px;background:#F3EEDD">Pace (wpm)</th></tr>'+
+     boothReport.rows.map(function(r){var b=BANDS[r.band-1];
+       return '<tr><td style="border:1px solid #E3DCC8;padding:6px 8px;text-align:center">'+r.i+'</td><td style="border:1px solid #E3DCC8;padding:6px 8px;text-align:center"><span style="background:'+b.bg+';color:'+b.ink+';border-radius:999px;padding:1px 9px;font-size:11px;font-weight:700">'+b.label+'</span></td><td style="border:1px solid #E3DCC8;padding:6px 8px;text-align:center">'+r.words+'</td><td style="border:1px solid #E3DCC8;padding:6px 8px;text-align:center">'+r.sec.toFixed(1)+'</td><td style="border:1px solid #E3DCC8;padding:6px 8px;text-align:center;font-weight:700">'+r.wpm+'</td></tr>';
+     }).join('')+'</table>':'')+
    '<h2>Reflections</h2>'+refl+
    '<footer>Generated with Write Music — The Sentence Sound Lab · built on Gary Provost’s sentence-rhythm principle from "100 Ways to Improve Your Writing" (1985) · an activity by Marc Watkins, University of Mississippi · Built with AI assistance (Claude), human-reviewed · CC BY 4.0 · Student work stays in the student’s browser; this report was exported deliberately by the student.</footer>'+
    '</div></body></html>';
@@ -1282,9 +1681,10 @@ function init(){
     this.setAttribute('aria-pressed',on?'true':'false');
     this.textContent=on?'123 Hide word counts':'123 Show word counts';
   });
-  /* author grid */
-  var grid=document.getElementById('authorGrid');
+  /* author grids, one per wing */
   AUTHORS.forEach(function(a){
+    var grid=document.getElementById('grid-'+(a.cat||'fiction'));
+    if(!grid)return;
     var btn=document.createElement('button');btn.className='author-card';btn.type='button';
     btn.setAttribute('aria-label','Open '+a.name+', '+a.work);
     var initials=a.name.split(' ').map(function(w){return w[0];}).join('');
@@ -1361,7 +1761,38 @@ function init(){
     playTrack(curTrack);
   });
   document.getElementById('studioStop').addEventListener('click',stopPlayback);
+  document.getElementById('studioNarrate').addEventListener('click',function(){
+    if(state.text.trim())curTrack=myTrack();
+    narrateTrack(curTrack);
+  });
   drawIdleViz();
+  /* reading booth */
+  var srcSel=document.getElementById('boothSource');
+  [['demo','The demo paragraph'],['mine','My own writing']].concat(AUTHORS.map(function(a){return [a.id,a.name+' — '+a.work];})).forEach(function(o){
+    var opt=document.createElement('option');opt.value=o[0];opt.textContent=o[1];srcSel.appendChild(opt);
+  });
+  srcSel.value=state.text.trim()?'mine':'demo';
+  srcSel.addEventListener('change',boothSetSource);
+  boothSetSource();
+  document.getElementById('boothRec').addEventListener('click',boothRecord);
+  document.getElementById('boothMark').addEventListener('click',boothMark);
+  document.getElementById('boothStopBtn').addEventListener('click',boothStopRec);
+  document.getElementById('boothPlay').addEventListener('click',boothPlay);
+  document.getElementById('boothClear').addEventListener('click',function(){boothClear(false);});
+  document.getElementById('boothDl').addEventListener('click',function(){
+    if(!booth.blob)return;
+    var ext=/mp4|aac|m4a/.test(booth.blob.type)?'.m4a':/ogg/.test(booth.blob.type)?'.ogg':'.webm';
+    var a=document.createElement('a');a.href=booth.url;a.download=slugify(state.name,'student')+'-reading'+ext;
+    document.body.appendChild(a);a.click();a.remove();
+    toast('Recording downloaded — it only ever existed on this device.');
+  });
+  document.addEventListener('keydown',function(e){
+    if(!booth.recording)return;
+    if(e.code!=='Space'&&e.key!==' ')return;
+    var tag=(document.activeElement&&document.activeElement.tagName)||'';
+    if(/INPUT|TEXTAREA|SELECT/.test(tag))return;
+    e.preventDefault();boothMark();
+  });
   /* reflections */
   ['r1','r2','r3','r4'].forEach(function(k){
     var el=document.getElementById(k);el.value=state[k];
@@ -1477,7 +1908,7 @@ function syncStudio(skipControls){
     document.getElementById('ctlVol').value=s.vol;
     document.getElementById('ctlDrums').checked=!!s.drums;
   }
-  document.getElementById('tempoVal').textContent=s.tempo+' BPM';
+  document.getElementById('tempoVal').textContent=s.tempo+' BPM · ≈'+Math.round(s.tempo*2.05)+' wpm read';
   document.getElementById('swingVal').textContent=s.swing+'%';
   document.getElementById('volVal').textContent=s.vol+'%';
   if(live.graph)live.graph.master.gain.value=(s.vol/100)*0.9;
