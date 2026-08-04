@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write Music — The Sentence Sound Lab</title>
+<meta name="description" content="A reading and writing lab built on Gary Provost's 'write music' principle: see sentence length as a heat map, hear it as music, and revise your own writing by ear.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎼</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   WRITE MUSIC — THE SENTENCE SOUND LAB
+   Palette: warm cream paper + deep forest green + highlighter
+   band colors (the heat map IS the visual identity).
+   No italics in titles or headings, per design brief.
+   ============================================================ */
+:root{
+  --bg:#FAF5E9; --paper:#FFFDF6; --paper-2:#F3EEDD;
+  --ink:#1C2B22; --muted:#5F7266; --faint:#93A398;
+  --forest:#12351F; --forest-2:#1E4630; --green:#2F5D46; --green-l:#E4F0E4;
+  --mint:#9FE0B7; --gold:#C9A24B; --line:#E3DCC8;
+  --hl-1:#FFE08A; --hl-1-ink:#6B4E00;
+  --hl-2:#A9D9F0; --hl-2-ink:#0F4C63;
+  --hl-3:#BFE0A8; --hl-3-ink:#2E521B;
+  --hl-4:#F7B8C4; --hl-4-ink:#7C2440;
+  --hl-5:#F49B7A; --hl-5-ink:#7A2A10;
+  --shadow:0 8px 30px rgba(18,53,31,.08);
+  --shadow-lg:0 18px 50px rgba(18,53,31,.14);
+  --radius:16px; --radius-lg:26px;
+  --font-display:"Fraunces", Georgia, "Iowan Old Style", serif;
+  --font-ui:"Inter", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-ui);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--font-display);font-style:normal;font-weight:600;line-height:1.15;letter-spacing:-.01em}
+h1 em,h2 em,h3 em{font-style:normal}
+button{font-family:inherit;cursor:pointer}
+a{color:var(--green)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+}
+
+/* ---------- highlighter mark (the house motif) ---------- */
+.mark{position:relative;white-space:nowrap;padding:0 .12em;border-radius:.28em;
+  background-image:linear-gradient(104deg, transparent 1.5%, var(--mk,#FFE08A) 3.5%, var(--mk,#FFE08A) 96%, transparent 98%);
+  background-size:100% .92em;background-repeat:no-repeat;background-position:0 62%;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+.mark.mk1{--mk:var(--hl-1)} .mark.mk2{--mk:var(--hl-2)} .mark.mk3{--mk:var(--hl-3)}
+.mark.mk4{--mk:var(--hl-4)} .mark.mk5{--mk:var(--hl-5)}
+
+/* ---------- sticky nav ---------- */
+.topnav{position:sticky;top:0;z-index:60;background:rgba(250,245,233,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line)}
+.topnav-inner{max-width:1160px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:12px 22px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:19px;color:var(--forest);text-decoration:none}
+.brand-badge{width:34px;height:34px;border-radius:10px;background:var(--forest);color:#FFF6D8;display:grid;place-items:center;font-size:17px}
+.navlinks{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.navlinks a{text-decoration:none;color:var(--ink);font-size:13.5px;font-weight:600;padding:7px 12px;border-radius:999px}
+.navlinks a:hover{background:var(--green-l)}
+.navlinks a.cta{background:var(--forest);color:#FFF6D8}
+.savedflash{font-size:12px;color:var(--muted);opacity:0;transition:opacity .4s;min-width:56px;text-align:right}
+
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+section{scroll-margin-top:84px}
+
+/* ---------- hero ---------- */
+.hero{padding:58px 0 30px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green);background:var(--green-l);border:1px solid #cfe3cf;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+.hero h1{font-size:clamp(38px,5.2vw,58px);margin:0 0 18px;color:var(--forest)}
+.hero p.lede{font-size:17.5px;color:var(--muted);max-width:52ch;margin:0 0 26px}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:13px 24px;font-size:15px;font-weight:600;border:1.5px solid var(--forest);text-decoration:none;transition:transform .15s ease, box-shadow .15s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn-solid{background:var(--forest);color:#FFF6D8}
+.btn-ghost{background:transparent;color:var(--forest)}
+.btn-small{padding:9px 16px;font-size:13.5px}
+.sparkle{position:absolute;color:var(--mint);pointer-events:none;user-select:none}
+.sparkle svg{display:block}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0deg);opacity:.85}50%{transform:scale(1.18) rotate(8deg);opacity:1}}
+.sparkle{animation:twinkle 4.5s ease-in-out infinite}
+
+/* the hero demo card */
+.demo-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);padding:26px 26px 20px;position:relative}
+.demo-card .cardlabel{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.cardlabel .tag{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.demo-text{font-family:var(--font-display);font-size:17.5px;line-height:2.05;color:var(--ink)}
+.heat{padding:.08em .3em;border-radius:.32em;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:box-shadow .12s ease, filter .12s ease;cursor:default}
+.heat.b1{background:var(--hl-1);color:var(--hl-1-ink)}
+.heat.b2{background:var(--hl-2);color:var(--hl-2-ink)}
+.heat.b3{background:var(--hl-3);color:var(--hl-3-ink)}
+.heat.b4{background:var(--hl-4);color:var(--hl-4-ink)}
+.heat.b5{background:var(--hl-5);color:var(--hl-5-ink)}
+.heat.playing{box-shadow:0 0 0 2.5px var(--forest);filter:saturate(1.25)}
+.heat .wc{font-family:var(--font-ui);font-size:.58em;font-weight:700;vertical-align:super;opacity:.75;margin-left:.25em;letter-spacing:0}
+body:not(.show-counts) .heat .wc{display:none}
+
+/* ---------- generic section chrome ---------- */
+.sect{padding:64px 0}
+.sect-alt{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sect-head{text-align:center;max-width:660px;margin:0 auto 40px}
+.sect-head h2{font-size:clamp(28px,3.6vw,40px);color:var(--forest);margin:0 0 12px}
+.sect-head p{color:var(--muted);font-size:16px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+
+/* ---------- the system / legend ---------- */
+.legend-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:30px}
+.legend-card{border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);padding:18px 16px;text-align:center;box-shadow:var(--shadow)}
+.legend-chip{display:inline-block;padding:5px 14px;border-radius:999px;font-weight:700;font-size:14px;margin-bottom:10px}
+.legend-card h3{font-size:16px;margin:2px 0 4px}
+.legend-card .range{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.legend-card p{font-size:13px;color:var(--muted);margin:8px 0 0;line-height:1.5}
+.system-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.system-cols .card h3{margin:0 0 10px;font-size:19px;color:var(--forest)}
+.system-cols .card p{font-size:14.5px;color:var(--muted);margin:0 0 10px}
+.system-cols .card ul{margin:0;padding-left:20px;font-size:14.5px;color:var(--muted)}
+.system-cols .card li{margin-bottom:7px}
+
+/* ---------- library ---------- */
+.authors{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.author-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:0;overflow:hidden;text-align:left;transition:transform .16s ease, box-shadow .16s ease;display:flex;flex-direction:column}
+.author-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.author-card .band{height:8px;display:flex}
+.author-card .band i{flex:1}
+.author-photo{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 18%;background:var(--paper-2);display:block;filter:saturate(.92)}
+.author-photo-fallback{width:100%;aspect-ratio:1/1;display:grid;place-items:center;background:var(--forest-2);color:#FFF6D8;font-family:var(--font-display);font-size:44px;font-weight:700}
+.author-meta{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.author-meta h3{margin:0;font-size:17px;color:var(--forest)}
+.author-meta .years{font-size:12px;color:var(--faint);font-weight:600}
+.author-meta .worktitle{font-size:13.5px;color:var(--muted);margin-top:2px}
+.author-meta .listen{margin-top:auto;padding-top:10px;font-size:12.5px;font-weight:700;color:var(--green)}
+.visited-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-left:6px;vertical-align:1px}
+
+/* ---------- reading room ---------- */
+.reading-room{margin-top:34px;display:none}
+.reading-room.open{display:block}
+.room-shell{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);overflow:hidden}
+.room-head{background:var(--forest);color:#FFF6D8;padding:22px 28px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.room-head h3{margin:0;font-size:24px;color:#FFF6D8}
+.room-head .sub{font-size:13.5px;color:#CFE3CF}
+.room-head .roomclose{margin-left:auto;background:transparent;border:1.5px solid #CFE3CF;color:#FFF6D8;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600}
+.room-body{display:grid;grid-template-columns:1.5fr 1fr;gap:0}
+.room-passage{padding:28px 32px;border-right:1px solid var(--line)}
+.room-passage .note{font-size:13.5px;color:var(--muted);background:var(--paper-2);border-left:4px solid var(--gold);padding:10px 14px;border-radius:0 10px 10px 0;margin:0 0 18px}
+.passage-text{font-family:var(--font-display);font-size:17px;line-height:2.1}
+.passage-text p{margin:0 0 1.1em}
+.room-side{padding:28px 26px;background:var(--paper-2)}
+.room-side h4{margin:0 0 10px;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.wiki-box{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:18px}
+.wiki-box .wikirow{display:flex;gap:14px;align-items:flex-start}
+.wiki-box img.wikithumb{width:76px;height:76px;border-radius:12px;object-fit:cover;object-position:center 20%;background:var(--paper-2)}
+.wiki-box .wikitext{font-size:13.5px;color:var(--muted);line-height:1.55}
+.wiki-box .wikilinks{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.pill-link{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;text-decoration:none;color:var(--forest);background:var(--green-l);border:1px solid #cfe3cf;border-radius:999px;padding:6px 13px}
+.pill-link:hover{background:#d7ead7}
+.cover-img{width:100%;max-width:150px;border-radius:10px;border:1px solid var(--line);box-shadow:var(--shadow);display:block;margin:6px 0 4px}
+.loading-dots{font-size:13px;color:var(--faint)}
+
+/* ---------- stats ---------- */
+.stats-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:center}
+.stat .num{font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--forest);line-height:1.1}
+.stat .lbl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-top:3px}
+.histo{display:flex;align-items:flex-end;gap:8px;height:110px;padding:8px 4px 0}
+.histo .hcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.histo .hbar{width:100%;border-radius:8px 8px 3px 3px;min-height:3px;transition:height .4s ease}
+.histo .hlab{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.melody-line{font-size:12.5px;color:var(--muted);margin-top:10px}
+.playbar{display:flex;align-items:center;gap:10px;margin:14px 0 4px;flex-wrap:wrap}
+
+/* ---------- your writing ---------- */
+.write-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.write-input textarea{width:100%;min-height:340px;resize:vertical;border:1.5px solid var(--line);border-radius:var(--radius);background:var(--paper);padding:18px;font-family:var(--font-display);font-size:16px;line-height:1.8;color:var(--ink)}
+.write-input textarea:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px rgba(47,93,70,.14)}
+.input-tools{display:flex;gap:10px;margin:12px 0 0;flex-wrap:wrap;align-items:center}
+.namefield{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.namefield label{font-size:13px;font-weight:700;color:var(--muted)}
+.namefield input{border:1.5px solid var(--line);border-radius:10px;background:var(--paper);padding:9px 13px;font-size:14px;font-family:var(--font-ui);color:var(--ink);flex:1;max-width:280px}
+.write-output .passage-text{font-size:16px;line-height:2.05;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;min-height:340px}
+.placeholder-hint{color:var(--faint);font-family:var(--font-ui);font-size:14px}
+
+/* ---------- studio ---------- */
+.studio-shell{background:var(--forest);border-radius:var(--radius-lg);color:#EAF3EA;box-shadow:var(--shadow-lg);overflow:hidden}
+.studio-inner{padding:34px 36px}
+.studio-inner h2{color:#FFF6D8;margin:0 0 6px;font-size:clamp(26px,3.2vw,36px)}
+.studio-inner .studio-sub{color:#B9D2BC;font-size:15px;margin:0 0 24px}
+.preset-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.preset-btn{border:1.5px solid #3D6B4E;background:var(--forest-2);color:#EAF3EA;border-radius:14px;padding:12px 18px;font-size:14px;font-weight:600;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:132px;transition:transform .12s ease}
+.preset-btn small{font-weight:500;font-size:11.5px;color:#9FBFA6}
+.preset-btn:hover{transform:translateY(-2px)}
+.preset-btn.active{background:#FFF6D8;color:var(--forest);border-color:#FFF6D8}
+.preset-btn.active small{color:#5F7266}
+.studio-controls{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 22px;margin-bottom:8px}
+.ctl label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9FBFA6;margin-bottom:7px}
+.ctl select,.ctl input[type=range]{width:100%}
+.ctl select{background:var(--forest-2);border:1.5px solid #3D6B4E;color:#EAF3EA;border-radius:10px;padding:9px 10px;font-size:13.5px;font-family:var(--font-ui)}
+.ctl input[type=range]{accent-color:var(--mint);height:30px}
+.ctl .val{font-size:12px;color:#CFE3CF;font-weight:600}
+.ctl-toggle{display:flex;align-items:center;gap:10px;padding-top:24px}
+.ctl-toggle input{width:20px;height:20px;accent-color:var(--mint)}
+.ctl-toggle span{font-size:13.5px;font-weight:600;color:#EAF3EA}
+.tone-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 22px}
+.tone-label{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9FBFA6}
+.tone-chips{display:flex;gap:8px;flex-wrap:wrap}
+.tone-btn{border:1.5px solid #3D6B4E;background:var(--forest-2);color:#EAF3EA;border-radius:999px;padding:8px 15px;font-size:13px;font-weight:600;transition:transform .12s ease}
+.tone-btn:hover{transform:translateY(-1px)}
+.tone-btn.active{background:var(--mint);color:var(--forest);border-color:var(--mint)}
+.melody-note{font-size:13px;color:#CFE3CF;background:var(--forest-2);border:1px solid #3D6B4E;border-radius:12px;padding:10px 16px;margin:-8px 0 22px;display:none}
+.melody-note.on{display:block}
+.melody-note a{color:var(--mint);font-weight:600}
+.viz-wrap{margin-top:22px;background:#0C2415;border:1px solid #3D6B4E;border-radius:var(--radius);padding:14px}
+.viz-head{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.viz-head .nowplaying{font-size:13px;color:#CFE3CF;font-weight:600}
+canvas#viz{width:100%;height:120px;display:block;border-radius:10px}
+/* travelling mini-visualizer — mounts above whichever passage is playing */
+.mini-viz{display:none;background:#0C2415;border:1px solid #3D6B4E;border-radius:12px;padding:8px 10px;margin:4px 0 16px}
+.mini-viz.on{display:block}
+.mini-viz canvas{width:100%;height:56px;display:block;border-radius:8px}
+.studio-note{font-size:12.5px;color:#9FBFA6;margin-top:14px}
+
+/* ---------- reflect ---------- */
+.reflect-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.reflect-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.reflect-card h3{margin:0 0 6px;font-size:16.5px;color:var(--forest);display:flex;gap:10px;align-items:baseline}
+.reflect-card h3 .qnum{flex:none;width:26px;height:26px;border-radius:50%;background:var(--forest);color:#FFF6D8;display:inline-grid;place-items:center;font-size:13px;font-family:var(--font-ui);font-weight:700}
+.reflect-card p{font-size:13.5px;color:var(--muted);margin:0 0 12px}
+.reflect-card textarea{width:100%;min-height:120px;resize:vertical;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:12px 14px;font-family:var(--font-ui);font-size:14px;line-height:1.6;color:var(--ink)}
+.reflect-card textarea:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px rgba(47,93,70,.14)}
+
+/* ---------- export ---------- */
+.export-shell{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:34px 36px;text-align:center}
+.export-shell h2{margin:0 0 10px;color:var(--forest)}
+.export-shell p{color:var(--muted);font-size:15px;max-width:56ch;margin:0 auto 24px}
+.export-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.export-row .btn{border-color:var(--green)}
+.export-note{font-size:12.5px;color:var(--faint);margin-top:18px}
+.danger-link{background:none;border:none;color:#A34040;font-size:12.5px;text-decoration:underline;margin-top:10px}
+
+/* ---------- footer ---------- */
+.site-footer{background:var(--forest);color:#B9D2BC;margin-top:70px;padding:44px 0 34px}
+.site-footer .wrap{display:grid;gap:18px}
+.footer-brand{font-family:var(--font-display);font-weight:700;font-size:22px;color:#FFF6D8}
+.site-footer p{font-size:13px;line-height:1.7;margin:0;max-width:88ch}
+.site-footer a{color:#CFE3CF}
+.footer-rule{border:none;border-top:1px solid #2C543B;margin:6px 0}
+.disclosure-badge{display:inline-flex;align-items:center;gap:8px;background:var(--forest-2);border:1px solid #3D6B4E;border-radius:999px;padding:7px 15px;font-size:12.5px;font-weight:600;color:#EAF3EA;width:fit-content}
+
+/* ---------- toast ---------- */
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(10px);background:var(--forest);color:#FFF6D8;border-radius:999px;padding:11px 22px;font-size:14px;font-weight:600;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity .25s, transform .25s;z-index:100}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- responsive ---------- */
+@media (max-width: 960px){
+  .hero-grid{grid-template-columns:1fr}
+  .authors{grid-template-columns:repeat(2,1fr)}
+  .room-body{grid-template-columns:1fr}
+  .room-passage{border-right:none;border-bottom:1px solid var(--line)}
+  .write-grid,.system-cols,.reflect-grid{grid-template-columns:1fr}
+  .legend-grid{grid-template-columns:repeat(2,1fr)}
+  .studio-controls{grid-template-columns:repeat(2,1fr)}
+  .stats-strip{grid-template-columns:repeat(2,1fr)}
+  .navlinks{display:none}
+}
+@media print{
+  .topnav,.sparkle,.studio-shell,#toast{display:none !important}
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="Main">
+  <div class="topnav-inner">
+    <a class="brand" href="#top"><span class="brand-badge" aria-hidden="true">🎼</span>Write Music</a>
+    <div class="navlinks">
+      <a href="#system">The System</a>
+      <a href="#library">The Library</a>
+      <a href="#write">Your Writing</a>
+      <a href="#studio">The Studio</a>
+      <a href="#reflect">Reflect</a>
+      <a class="cta" href="#export">Export</a>
+    </div>
+    <span class="savedflash" id="savedFlash" aria-live="polite"></span>
+  </div>
+</nav>
+
+<header class="hero wrap" id="top">
+  <span class="sparkle" style="top:30px;right:6%"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z"/></svg></span>
+  <span class="sparkle" style="bottom:10px;left:2%;animation-delay:1.6s"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z"/></svg></span>
+  <div class="hero-grid">
+    <div>
+      <span class="kicker">A Sentence Sound Lab</span>
+      <h1>Hear What Your <span class="mark mk1">Sentences</span> Are <span class="mark mk4">Playing</span></h1>
+      <p class="lede">Gary Provost taught writers that sentence length is rhythm: vary it, and the writing sings. This lab makes that audible. Every sentence gets a highlighter color for its length — and a musical note to match. Read the masters, then listen to your own writing.</p>
+      <div class="btnrow">
+        <a class="btn btn-solid" href="#library">Explore the Library</a>
+        <button class="btn btn-ghost" id="heroPlayBtn" type="button">▶ Play the Demo</button>
+      </div>
+    </div>
+    <div class="demo-card">
+      <div class="cardlabel">
+        <span class="tag">Listen to the shape of a paragraph</span>
+        <button class="btn btn-ghost btn-small" id="countToggle" type="button" aria-pressed="false">123 Show word counts</button>
+      </div>
+      <div class="demo-text" id="demoText" aria-label="Demonstration paragraph, color-coded by sentence length"></div>
+    </div>
+  </div>
+</header>
+
+<section class="sect" id="system">
+  <div class="wrap">
+    <div class="sect-head">
+      <h2>The <span class="mark mk3">Heat Map</span> System</h2>
+      <p>Every sentence is measured in words and painted by length. Color is never the only signal — each band has a name, a range, and its own sound in the synthesizer.</p>
+    </div>
+    <div class="legend-grid" id="legendGrid"></div>
+    <div class="system-cols">
+      <div class="card">
+        <h3>How to read a heat map</h3>
+        <p>Scan the colors before you read the words:</p>
+        <ul>
+          <li><strong>One color repeating</strong> — the writing drones. Provost called it a stuck record: the ear demands variety.</li>
+          <li><strong>A long red wave breaking on a short gold burst</strong> — a crescendo. Writers save their longest sentence for the idea that deserves the drums.</li>
+          <li><strong>Blues and golds after a red</strong> — the rest beat. Short sentences let the reader breathe and land a punch.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>How the music works</h3>
+        <p>The synthesizer turns structure into sound:</p>
+        <ul>
+          <li><strong>Each word is a note</strong> — long sentences become long musical phrases; short ones become staccato hits.</li>
+          <li><strong>Length picks the pitch</strong> — tiny sentences ring high; very long sentences dig low (you can flip this in the Studio).</li>
+          <li><strong>Sentence breaks are rests</strong> — punctuation is where the music breathes, exactly like your voice reading aloud.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sect sect-alt" id="library">
+  <div class="wrap">
+    <div class="sect-head">
+      <h2>The <span class="mark mk2">Library</span> of Voices</h2>
+      <p>Eight public-domain passages, each with a different music. Open one to see its heat map, hear it played, and learn about the author — bios and portraits load live from Wikipedia, and every full text is free on Project Gutenberg.</p>
+    </div>
+    <div class="authors" id="authorGrid"></div>
+
+    <div class="reading-room" id="readingRoom" aria-live="polite">
+      <div class="room-shell">
+        <div class="room-head">
+          <div>
+            <h3 id="roomTitle"></h3>
+            <div class="sub" id="roomSub"></div>
+          </div>
+          <button class="roomclose" id="roomClose" type="button">✕ Close</button>
+        </div>
+        <div class="room-body">
+          <div class="room-passage">
+            <p class="note" id="roomNote"></p>
+            <div class="playbar">
+              <button class="btn btn-solid btn-small" id="roomPlay" type="button">▶ Play this passage</button>
+              <button class="btn btn-ghost btn-small" id="roomStop" type="button">■ Stop</button>
+              <span class="melody-line" id="roomStyleNote"></span>
+            </div>
+            <div class="passage-text" id="roomPassage"></div>
+            <div class="stats-strip" id="roomStats"></div>
+            <div class="histo" id="roomHisto" aria-label="Distribution of sentence lengths"></div>
+          </div>
+          <aside class="room-side">
+            <h4>About the author</h4>
+            <div class="wiki-box" id="wikiBox"><span class="loading-dots">Loading from Wikipedia…</span></div>
+            <h4>Read the full work</h4>
+            <div class="wiki-box" id="gutenBox"></div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sect" id="write">
+  <div class="wrap">
+    <div class="sect-head">
+      <h2>Now <span class="mark mk1">You</span> Write</h2>
+      <p>Type, paste, or upload your own writing. The heat map paints itself as you work — then send it to the Studio and hear whether it drones or sings.</p>
+    </div>
+    <div class="write-grid">
+      <div class="write-input">
+        <div class="namefield">
+          <label for="studentName">Your name</label>
+          <input id="studentName" type="text" autocomplete="off" placeholder="for your exported report">
+        </div>
+        <textarea id="studentText" placeholder="Write or paste your paragraph here. Try a passage from a draft you are revising…" aria-label="Your writing"></textarea>
+        <div class="input-tools">
+          <button class="btn btn-ghost btn-small" id="uploadBtn" type="button">⬆ Upload a .txt file</button>
+          <input type="file" id="fileInput" accept=".txt,.md,text/plain" class="visually-hidden" aria-label="Upload a text file">
+          <button class="btn btn-ghost btn-small" id="sampleBtn" type="button">Try a monotone sample</button>
+          <button class="btn btn-solid btn-small" id="myPlay" type="button">▶ Play my writing</button>
+          <button class="btn btn-ghost btn-small" id="myStop" type="button">■ Stop</button>
+        </div>
+      </div>
+      <div class="write-output">
+        <div class="passage-text" id="myHeat"><span class="placeholder-hint">Your heat map appears here as you type — every sentence painted by its length.</span></div>
+        <div class="stats-strip" id="myStats"></div>
+        <div class="histo" id="myHisto" aria-label="Distribution of your sentence lengths"></div>
+        <p class="melody-line" id="myVerdict"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sect" id="studio">
+  <div class="wrap">
+    <div class="studio-shell">
+      <div class="studio-inner">
+        <h2>The Studio</h2>
+        <p class="studio-sub">Choose how your sentences sound. Presets set a whole mood; every dial below stays yours to change. The same settings play the Library, the demo, and your own writing.</p>
+        <div class="preset-row" id="presetRow" role="group" aria-label="Musical style presets"></div>
+        <p class="melody-note" id="melodyNote"></p>
+        <div class="tone-row" role="group" aria-label="Reading tone">
+          <span class="tone-label">Reading tone</span>
+          <div class="tone-chips" id="toneRow"></div>
+        </div>
+        <div class="studio-controls">
+          <div class="ctl">
+            <label for="ctlTempo">Tempo <span class="val" id="tempoVal"></span></label>
+            <input type="range" id="ctlTempo" min="50" max="160" step="2">
+          </div>
+          <div class="ctl">
+            <label for="ctlRoot">Key</label>
+            <select id="ctlRoot"></select>
+          </div>
+          <div class="ctl">
+            <label for="ctlScale">Scale</label>
+            <select id="ctlScale">
+              <option value="major">Major — bright</option>
+              <option value="minor">Minor — moody</option>
+              <option value="pentaMajor">Pentatonic major — folk</option>
+              <option value="pentaMinor">Pentatonic minor — blues</option>
+              <option value="dorian">Dorian — jazzy</option>
+            </select>
+          </div>
+          <div class="ctl">
+            <label for="ctlInstr">Instrument</label>
+            <select id="ctlInstr">
+              <option value="pluck">Pluck — harp strings</option>
+              <option value="keys">Keys — soft piano</option>
+              <option value="marimba">Marimba — wood</option>
+              <option value="pad">Pad — synth strings</option>
+              <option value="saw">Saw lead — synthwave</option>
+            </select>
+          </div>
+          <div class="ctl">
+            <label for="ctlMelody">Melody</label>
+            <select id="ctlMelody">
+              <option value="generated">Generated from sentence length</option>
+            </select>
+          </div>
+          <div class="ctl">
+            <label for="ctlMap">Pitch mapping</label>
+            <select id="ctlMap">
+              <option value="longLow">Longer sentence = lower note</option>
+              <option value="longHigh">Longer sentence = higher note</option>
+              <option value="walk">Wandering melody</option>
+            </select>
+          </div>
+          <div class="ctl">
+            <label for="ctlSwing">Swing <span class="val" id="swingVal"></span></label>
+            <input type="range" id="ctlSwing" min="0" max="60" step="5">
+          </div>
+          <div class="ctl">
+            <label for="ctlVol">Volume <span class="val" id="volVal"></span></label>
+            <input type="range" id="ctlVol" min="0" max="100" step="5">
+          </div>
+          <div class="ctl ctl-toggle">
+            <input type="checkbox" id="ctlDrums">
+            <span>Drum groove</span>
+          </div>
+        </div>
+        <div class="viz-wrap">
+          <div class="viz-head">
+            <button class="btn btn-solid btn-small" id="studioPlay" type="button">▶ Play current text</button>
+            <button class="btn btn-ghost btn-small" id="studioStop" type="button" style="border-color:#CFE3CF;color:#EAF3EA">■ Stop</button>
+            <span class="nowplaying" id="nowPlaying">Nothing playing — the visualizer sleeps.</span>
+          </div>
+          <canvas id="viz" height="120" aria-label="Audio visualizer" role="img"></canvas>
+        </div>
+        <p class="studio-note">All sound is synthesized live in your browser with the Web Audio API — nothing is downloaded, streamed, or sent anywhere. Use the Export section to save your composition as a real audio file.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sect sect-alt" id="reflect">
+  <div class="wrap">
+    <div class="sect-head">
+      <h2>Reflect on the <span class="mark mk5">Music</span></h2>
+      <p>The heat map is a lens, not a verdict. Use these prompts to think about what you heard — in the masters and in yourself.</p>
+    </div>
+    <div class="reflect-grid">
+      <div class="reflect-card">
+        <h3><span class="qnum">1</span>Reading like a musician</h3>
+        <p>Which Library passage surprised you most when you heard it played? What did the music reveal about that writer's style that silent reading hid?</p>
+        <textarea id="r1" aria-label="Reflection 1"></textarea>
+      </div>
+      <div class="reflect-card">
+        <h3><span class="qnum">2</span>Comparing two voices</h3>
+        <p>Pick two authors with very different heat maps. How does each writer use short sentences differently — and when does each one reach for a long sentence?</p>
+        <textarea id="r2" aria-label="Reflection 2"></textarea>
+      </div>
+      <div class="reflect-card">
+        <h3><span class="qnum">3</span>Your own soundtrack</h3>
+        <p>Look at your writing's heat map and listen to it play. Where does it drone on one color? Where does it already sing? Quote a specific sentence.</p>
+        <textarea id="r3" aria-label="Reflection 3"></textarea>
+      </div>
+      <div class="reflect-card">
+        <h3><span class="qnum">4</span>One revision move</h3>
+        <p>Name one concrete change you will make to your draft — combine two short sentences, break a long one, or build a crescendo. Why that move, and where?</p>
+        <textarea id="r4" aria-label="Reflection 4"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sect" id="export">
+  <div class="wrap">
+    <div class="export-shell">
+      <h2>Save Your <span class="mark mk2">Work</span></h2>
+      <p>Your report bundles your heat-mapped writing, your statistics, your Studio settings, and your reflections into one document. The audio download renders your composition as a real WAV file.</p>
+      <div class="export-row">
+        <button class="btn btn-solid" id="expHTML" type="button">⬇ Download HTML report</button>
+        <button class="btn btn-ghost" id="expPDF" type="button">Save as PDF</button>
+        <button class="btn btn-ghost" id="expPrint" type="button">🖨 Print</button>
+        <button class="btn btn-ghost" id="expWAV" type="button">♫ Download audio (WAV)</button>
+        <button class="btn btn-ghost" id="expCopy" type="button">Copy text summary</button>
+        <a class="btn btn-ghost" href="packet.html">🖍 Analog practice packet</a>
+      </div>
+      <p class="export-note" style="margin-top:14px">The analog packet is a 12-page printable: the same highlighter system with pen, paper, read-alouds, and writing prompts — the skill without the screen.</p>
+      <p class="export-note">Everything you typed lives only in this browser (localStorage) until you export it. No accounts, no analytics, nothing leaves your device.</p>
+      <button class="danger-link" id="resetBtn" type="button">Clear all my work from this browser</button>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-brand">Write Music — The Sentence Sound Lab</div>
+    <span class="disclosure-badge">✦ AI disclosure and student privacy — read below</span>
+    <p><strong>Credit.</strong> The teaching principle behind this lab — vary your sentence lengths and the writing sings — comes from Gary Provost's classic craft lesson in "100 Ways to Improve Your Writing" (1985). Provost's estate is not affiliated with and is not responsible for this classroom adaptation. All Library passages are in the public domain, sourced from Project Gutenberg; author biographies and portraits load live from Wikipedia under their respective free licenses. The Studio's classical themes (Pachelbel, Beethoven, Bach, Dvořák, Grieg, Satie, and traditional melodies) are public-domain compositions, synthesized live in your browser — open scores are available on <a href="https://imslp.org" target="_blank" rel="noopener">IMSLP</a>.</p>
+    <p><strong>AI disclosure.</strong> This interactive web adaptation was built for classroom use by <strong>Marc Watkins</strong>, University of Mississippi, with the help of an AI assistant (Claude); content reviewed by a human educator.</p>
+    <p><strong>Student privacy.</strong> No accounts, no analytics, no server. Your writing and reflections are stored only in your own browser and leave it only when you choose to export. The only network requests this page makes are to Wikipedia and Project Gutenberg for author information — your text is never sent.</p>
+    <hr class="footer-rule">
+    <p><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · <a href="https://marcwatkins.substack.com" target="_blank" rel="noopener">Rhetorica on Substack</a> · Built as a single HTML file — copy it, remix it, teach with it.</p>
+  </div>
+</footer>
+
+<div id="toast" role="status"></div>
+
+<script>
+/* ================= kits: escape, slug, storage, export ================= */
+function escHTML(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function slugify(s,fb){var o=String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');return o||(fb||'student');}
+function downloadBlob(blob,filename){var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},3000);}
+function downloadHTML(html,filename){downloadBlob(new Blob([html],{type:'text/html'}),filename);}
+function printReportWindow(html){var w=window.open('','_blank');if(!w){alert('Pop-up blocked — allow pop-ups to print or save as PDF.');return;}w.document.write(html);w.document.close();setTimeout(function(){w.print();},450);}
+function copyText(text,onOk,onFail){function fb(){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();ok?(onOk&&onOk()):(onFail&&onFail());}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){onOk&&onOk();},fb);}else{fb();}}
+function makeStore(key,seed){
+  function load(){try{var raw=localStorage.getItem(key);if(!raw)return seed();return Object.assign(seed(),JSON.parse(raw));}catch(e){return seed();}}
+  function save(state){try{localStorage.setItem(key,JSON.stringify(state));return true;}catch(e){return false;}}
+  function reset(){try{localStorage.removeItem(key);}catch(e){}}
+  return {load:load,save:save,reset:reset,key:key};
+}
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('show');},2200);}
+
+/* ================= the heat-map bands ================= */
+var BANDS=[
+ {k:1,label:'Spark',range:'1–3 words',bg:'#FFE08A',ink:'#6B4E00',desc:'A jab. A gasp. The cymbal crash that stops the reader cold.',min:1,max:3},
+ {k:2,label:'Step',range:'4–7 words',bg:'#A9D9F0',ink:'#0F4C63',desc:'Plain and quick — the walking beat of clear prose.',min:4,max:7},
+ {k:3,label:'Stride',range:'8–14 words',bg:'#BFE0A8',ink:'#2E521B',desc:'The workhorse. Most healthy sentences live here.',min:8,max:14},
+ {k:4,label:'Wave',range:'15–24 words',bg:'#F7B8C4',ink:'#7C2440',desc:'Momentum builds — clauses stack and the phrase starts to roll.',min:15,max:24},
+ {k:5,label:'Crescendo',range:'25+ words',bg:'#F49B7A',ink:'#7A2A10',desc:'The long roll of the drums. Save it for the idea that earns it.',min:25,max:Infinity}
+];
+function bandFor(n){if(n<=3)return 1;if(n<=7)return 2;if(n<=14)return 3;if(n<=24)return 4;return 5;}
+
+/* ================= sentence analysis engine ================= */
+var ABBRS=['Mr','Mrs','Ms','Dr','Prof','St','Mt','Capt','Col','Gen','Sen','Rev','Hon','Jr','Sr','vs','etc','No','Vol','Ch','pp'];
+function splitParagraphSentences(para){
+  var GUARD='․'; // protected period
+  var t=para;
+  ABBRS.forEach(function(a){t=t.replace(new RegExp('\\b'+a+'\\.','g'),a+GUARD);});
+  t=t.replace(/\b([A-Z])\./g,'$1'+GUARD);                    // single-initial "E. A. Poe"
+  // terminator glued to a dash is mid-sentence (Poe's "True!\u2014nervous") \u2014 mask with private-use chars
+  t=t.replace(/([.!?\u2026]+)(?=[\u2014\u2013-])/g,function(m){return m.replace(/\./g,'\uE001').replace(/!/g,'\uE002').replace(/\?/g,'\uE003').replace(/\u2026/g,'\uE004');});
+  var chunks=t.match(/[^.!?…]+(?:[.!?…]+["'”’)\]]*|$)/g)||[];
+  var out=[];
+  chunks.forEach(function(c){
+    c=c.replace(/\uE001/g,'.').replace(/\uE002/g,'!').replace(/\uE003/g,'?').replace(/\uE004/g,'\u2026').replace(new RegExp(GUARD,'g'),'.');
+    var trimmed=c.trim();
+    if(!trimmed)return;
+    // a chunk opening with a lowercase letter is a dialogue tag / continuation
+    if(out.length&&/^[a-z—–,;:]/.test(trimmed)){out[out.length-1]+=' '+trimmed;}
+    else out.push(trimmed);
+  });
+  return out;
+}
+function countWords(s){var m=s.match(/[A-Za-zÀ-ɏ0-9]+(?:['’‑-][A-Za-zÀ-ɏ0-9]+)*/g);return m?m.length:0;}
+function analyze(text){
+  var paras=String(text||'').replace(/\r\n/g,'\n').split(/\n{2,}/).map(function(p){return p.replace(/\n/g,' ').trim();}).filter(Boolean);
+  var flat=[],struct=[];
+  paras.forEach(function(p){
+    var row=[];
+    splitParagraphSentences(p).forEach(function(s){
+      var w=countWords(s);if(!w)return;
+      var item={text:s,words:w,band:bandFor(w),idx:flat.length};
+      row.push(item);flat.push(item);
+    });
+    if(row.length)struct.push(row);
+  });
+  var n=flat.length,total=0,min=Infinity,max=0,hist=[0,0,0,0,0];
+  flat.forEach(function(s){total+=s.words;if(s.words<min)min=s.words;if(s.words>max)max=s.words;hist[s.band-1]++;});
+  var avg=n?total/n:0;
+  var sd=0;if(n>1){var v=0;flat.forEach(function(s){v+=Math.pow(s.words-avg,2);});sd=Math.sqrt(v/n);}
+  var cv=avg?sd/avg:0;
+  var distinct=hist.filter(function(h){return h>0;}).length;
+  var variety=n<2?0:Math.max(0,Math.min(100,Math.round(cv*90+(distinct-1)*10)));
+  var verdict=n<2?'Write at least two sentences to get a reading.':
+    variety<25?'Stuck record — the beat never changes. The ear demands variety.':
+    variety<45?'Steady march — serviceable, but the rhythm is starting to drone.':
+    variety<65?'Getting rhythmic — there is real variety here. Push the contrast further.':
+    variety<82?'The writing sings — short, medium, and long working together.':
+    'Full symphony — crashes, rests, and crescendos. Provost would approve.';
+  return {paras:struct,flat:flat,stats:{count:n,words:total,avg:avg,min:n?min:0,max:max,sd:sd,hist:hist,variety:variety,verdict:verdict}};
+}
+
+/* ================= rendering ================= */
+function renderHeat(analysis,container,prefix){
+  container.innerHTML='';
+  if(!analysis.flat.length){container.innerHTML='<span class="placeholder-hint">Your heat map appears here as you type — every sentence painted by its length.</span>';return;}
+  analysis.paras.forEach(function(row){
+    var p=document.createElement('p');
+    row.forEach(function(s,i){
+      var span=document.createElement('span');
+      span.className='heat b'+s.band;
+      span.id=prefix+'-s'+s.idx;
+      var b=BANDS[s.band-1];
+      span.title=s.words+(s.words===1?' word':' words')+' — '+b.label+' ('+b.range+')';
+      span.textContent=s.text;
+      var wc=document.createElement('sup');wc.className='wc';wc.textContent=s.words;
+      span.appendChild(wc);
+      p.appendChild(span);
+      if(i<row.length-1)p.appendChild(document.createTextNode(' '));
+    });
+    container.appendChild(p);
+  });
+}
+function renderStats(analysis,statsEl,histoEl,verdictEl){
+  var st=analysis.stats;
+  statsEl.innerHTML='';
+  if(!st.count){histoEl.innerHTML='';if(verdictEl)verdictEl.textContent='';return;}
+  [['Sentences',st.count],['Words',st.words],['Avg length',st.avg.toFixed(1)],['Variety score',st.variety+'/100']].forEach(function(pair){
+    var d=document.createElement('div');d.className='stat';
+    d.innerHTML='<div class="num">'+pair[1]+'</div><div class="lbl">'+pair[0]+'</div>';
+    statsEl.appendChild(d);
+  });
+  histoEl.innerHTML='';
+  var maxH=Math.max.apply(null,st.hist.concat([1]));
+  st.hist.forEach(function(h,i){
+    var col=document.createElement('div');col.className='hcol';
+    col.innerHTML='<div class="hbar" style="background:'+BANDS[i].bg+';height:'+Math.round(h/maxH*82)+'%" title="'+h+' sentences"></div><div class="hlab">'+BANDS[i].label+' · '+h+'</div>';
+    histoEl.appendChild(col);
+  });
+  if(verdictEl)verdictEl.textContent=st.verdict;
+}
+
+/* ================= the demo paragraph (original, written for this lab) ================= */
+var DEMO_TEXT='Read this line out loud. Now read this one too. Hear how they both march? Each step lands the same. The beat never once changes. Your ear begins to drift.\n\nNow, listen. A word can stop you. Short. Then, just when the rhythm threatens to lull you back to sleep, a long sentence comes rolling through the paragraph like a wave that has been gathering strength offshore all afternoon, building and building until it finally breaks across the page. Then silence. Three words remain. That is music.';
+
+/* ================= the Library ================= */
+var AUTHORS=[
+ {id:'melville',name:'Herman Melville',years:'1819–1891',work:'Moby-Dick',year:1851,wiki:'Herman_Melville',guten:{id:2701,title:'Moby-Dick; or, The Whale'},preset:'classical',tone:'wistful',
+  bio:'American novelist and poet whose whaling epic Moby-Dick, ignored in his lifetime, is now read as one of the great American novels.',
+  note:'Listen for the opening: a three-word Spark — then sentences that swell, clause upon clause, into full Crescendos. Melville makes the long sentence feel like the sea itself.',
+  text:'Call me Ishmael. Some years ago—never mind how long precisely—having little or no money in my purse, and nothing particular to interest me on shore, I thought I would sail about a little and see the watery part of the world. It is a way I have of driving off the spleen and regulating the circulation. Whenever I find myself growing grim about the mouth; whenever it is a damp, drizzly November in my soul; whenever I find myself involuntarily pausing before coffin warehouses, and bringing up the rear of every funeral I meet; and especially whenever my hypos get such an upper hand of me, that it requires a strong moral principle to prevent me from deliberately stepping into the street, and methodically knocking people’s hats off—then, I account it high time to get to sea as soon as I can. This is my substitute for pistol and ball.'},
+ {id:'poe',name:'Edgar Allan Poe',years:'1809–1849',work:'The Tell-Tale Heart',year:1843,wiki:'Edgar_Allan_Poe',guten:{id:2148,title:'The Works of Edgar Allan Poe, Volume 2'},preset:'minimal',tone:'suspenseful',
+  bio:'American writer and critic, master of the macabre short story and a central figure in Romanticism and early detective fiction.',
+  note:'A nervous heartbeat in prose. Poe alternates frantic Sparks and Steps with sudden long rushes — the rhythm itself performs the narrator’s unraveling mind.',
+  text:'True!—nervous—very, very dreadfully nervous I had been and am; but why will you say that I am mad? The disease had sharpened my senses—not destroyed—not dulled them. Above all was the sense of hearing acute. I heard all things in the heaven and in the earth. I heard many things in hell. How, then, am I mad? Hearken! and observe how healthily—how calmly I can tell you the whole story.\n\nIt is impossible to say how first the idea entered my brain; but once conceived, it haunted me day and night. Object there was none. Passion there was none. I loved the old man. He had never wronged me. He had never given me insult. For his gold I had no desire. I think it was his eye! yes, it was this!'},
+ {id:'dickens',name:'Charles Dickens',years:'1812–1870',work:'A Tale of Two Cities',year:1859,wiki:'Charles_Dickens',guten:{id:98,title:'A Tale of Two Cities'},preset:'classical',tone:'passionate',
+  bio:'The most celebrated English novelist of the Victorian era, famous for vivid characters, social criticism, and serialized epics.',
+  note:'The most famous Crescendo in English literature: one enormous balanced sentence, a full paragraph long. Feel how its repeated two-beat phrases turn length into a drumline.',
+  text:'It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness, it was the epoch of belief, it was the epoch of incredulity, it was the season of Light, it was the season of Darkness, it was the spring of hope, it was the winter of despair, we had everything before us, we had nothing before us, we were all going direct to Heaven, we were all going direct the other way—in short, the period was so far like the present period, that some of its noisiest authorities insisted on its being received, for good or for evil, in the superlative degree of comparison only.\n\nThere were a king with a large jaw and a queen with a plain face, on the throne of England; there were a king with a large jaw and a queen with a fair face, on the throne of France. In both countries it was clearer than crystal to the lords of the State preserves of loaves and fishes, that things in general were settled for ever.'},
+ {id:'lincoln',name:'Abraham Lincoln',years:'1809–1865',work:'The Gettysburg Address',year:1863,wiki:'Abraham_Lincoln',guten:{id:4,title:'Lincoln’s Gettysburg Address'},readUrl:'https://en.wikisource.org/wiki/Gettysburg_Address',readLabel:'All five drafts on Wikisource',gutenLabel:'Full text on Project Gutenberg',note2:'This excerpt follows the Bliss copy — the version carved into the Lincoln Memorial.',preset:'classical',tone:'solemn',
+  bio:'Sixteenth president of the United States, who led the nation through the Civil War — and one of the great prose stylists of American public speech.',
+  note:'Ten sentences, and almost every band used once. Notice the short middle sentence — a rest beat — before the final Crescendo gathers "of the people, by the people, for the people."',
+  text:'Four score and seven years ago our fathers brought forth on this continent, a new nation, conceived in Liberty, and dedicated to the proposition that all men are created equal. Now we are engaged in a great civil war, testing whether that nation, or any nation so conceived and so dedicated, can long endure. We are met on a great battle-field of that war. We have come to dedicate a portion of that field, as a final resting place for those who here gave their lives that that nation might live. It is altogether fitting and proper that we should do this.\n\nBut, in a larger sense, we can not dedicate—we can not consecrate—we can not hallow—this ground. The brave men, living and dead, who struggled here, have consecrated it, far above our poor power to add or detract. The world will little note, nor long remember what we say here, but it can never forget what they did here. It is for us the living, rather, to be dedicated here to the unfinished work which they who fought here have thus far so nobly advanced. It is rather for us to be here dedicated to the great task remaining before us—that from these honored dead we take increased devotion to that cause for which they gave the last full measure of devotion—that we here highly resolve that these dead shall not have died in vain—that this nation, under God, shall have a new birth of freedom—and that government of the people, by the people, for the people, shall not perish from the earth.'},
+ {id:'chopin',name:'Kate Chopin',years:'1850–1904',work:'The Story of an Hour',year:1894,wiki:'Kate_Chopin',guten:{id:160,title:'The Awakening, and Selected Short Stories'},readUrl:'https://en.wikisource.org/wiki/The_Story_of_an_Hour',readLabel:'Full story on Wikisource',gutenLabel:'More Chopin on Project Gutenberg',preset:'lofi',tone:'passionate',
+  bio:'American author of Louisiana Creole life whose frank stories of women’s inner lives made her a forerunner of twentieth-century feminist writing.',
+  note:'Watch the Waves collapse into Sparks the moment feeling breaks through: "And yet she had loved him—sometimes. Often she had not. What did it matter!"',
+  text:'There would be no one to live for her during those coming years; she would live for herself. There would be no powerful will bending hers in that blind persistence with which men and women believe they have a right to impose a private will upon a fellow-creature. A kind intention or a cruel intention made the act seem no less a crime as she looked upon it in that brief moment of illumination.\n\nAnd yet she had loved him—sometimes. Often she had not. What did it matter! What could love, the unsolved mystery, count for in face of this possession of self-assertion which she suddenly recognized as the strongest impulse of her being! “Free! Body and soul free!” she kept whispering.'},
+ {id:'douglass',name:'Frederick Douglass',years:'1818–1895',work:'Narrative of the Life of Frederick Douglass',year:1845,wiki:'Frederick_Douglass',guten:{id:23,title:'Narrative of the Life of Frederick Douglass'},preset:'minimal',tone:'solemn',
+  bio:'Abolitionist, orator, and statesman who escaped slavery and became one of the most powerful voices in American history.',
+  note:'Two moments from Chapter X. Short hammer-blows — "I was broken in body, soul, and spirit" — then the famous balanced turn: a slave made a man. Rhythm as argument.',
+  text:'Mr. Covey succeeded in breaking me. I was broken in body, soul, and spirit. My natural elasticity was crushed, my intellect languished, the disposition to read departed, the cheerful spark that lingered about my eye died; the dark night of slavery closed in upon me; and behold a man transformed into a brute!\n\nI have already intimated that my condition was much worse, during the first six months of my stay at Mr. Covey’s, than in the last six. The circumstances leading to the change in Mr. Covey’s course toward me form an epoch in my humble history. You have seen how a man was made a slave; you shall see how a slave was made a man.'},
+ {id:'woolf',name:'Virginia Woolf',years:'1882–1941',work:'Mrs Dalloway',year:1925,wiki:'Virginia_Woolf',guten:{id:71865,title:'Mrs. Dalloway'},preset:'jazz',tone:'playful',
+  bio:'English modernist whose stream-of-consciousness novels remade what a sentence could hold — a founder of twentieth-century literary style.',
+  note:'Exclamations two words long against sentences that spiral through memory. Woolf’s heat map flickers — "What a lark! What a plunge!" — like thought itself.',
+  text:'Mrs. Dalloway said she would buy the flowers herself.\n\nFor Lucy had her work cut out for her. The doors would be taken off their hinges; Rumpelmayer’s men were coming. And then, thought Clarissa Dalloway, what a morning—fresh as if issued to children on a beach.\n\nWhat a lark! What a plunge! For so it had always seemed to her, when, with a little squeak of the hinges, which she could hear now, she had burst open the French windows and plunged at Bourton into the open air. How fresh, how calm, stiller than this of course, the air was in the early morning; like the flap of a wave; the kiss of a wave; chill and sharp and yet (for a girl of eighteen as she then was) solemn, feeling as she did, standing there at the open window, that something awful was about to happen; looking at the flowers, at the trees with the smoke winding off them and the rooks rising, falling; standing and looking until Peter Walsh said, “Musing among the vegetables?”—was that it?—“I prefer men to cauliflowers”—was that it?'},
+ {id:'hemingway',name:'Ernest Hemingway',years:'1899–1961',work:'The Sun Also Rises',year:1926,wiki:'Ernest_Hemingway',guten:{id:67138,title:'The Sun Also Rises'},preset:'lofi',tone:'matterOfFact',
+  bio:'American novelist and short-story writer whose stripped, declarative style — the "iceberg theory" — changed modern prose.',
+  note:'The opposite pole from Dickens: almost everything is a Step or a Stride. Hemingway proves a quiet, even beat can be a deliberate style — but notice which sentences he lets run longer, and why.',
+  text:'The road came out from the shadow of the woods into the hot sun. Ahead was a river-valley. Beyond the river was a steep hill. There was a field of buckwheat on the hill. We saw a white house under some trees on the hillside. It was very hot and we stopped under some trees beside a dam that crossed the river.\n\nWhile I had him on, several trout had jumped at the falls. As soon as I baited up and dropped in again I hooked another and brought him in the same way. In a little while I had six. They were all about the same size. I laid them out, side by side, all their heads pointing the same way, and looked at them. They were beautifully colored and firm and hard from the cold water.'}
+];
+
+/* ================= Wikipedia + Gutenberg panels ================= */
+var wikiCache={};
+function loadWiki(author){
+  var box=document.getElementById('wikiBox');
+  function render(d){
+    var img=d.thumb?'<img class="wikithumb" src="'+escHTML(d.thumb)+'" alt="Portrait of '+escHTML(author.name)+'">':'';
+    box.innerHTML='<div class="wikirow">'+img+'<div class="wikitext">'+escHTML(d.extract)+'</div></div>'+
+      '<div class="wikilinks"><a class="pill-link" href="'+escHTML(d.url)+'" target="_blank" rel="noopener">Read more on Wikipedia ↗</a></div>';
+  }
+  if(wikiCache[author.id]){render(wikiCache[author.id]);return;}
+  box.innerHTML='<span class="loading-dots">Loading from Wikipedia…</span>';
+  var fallback={extract:author.bio,thumb:null,url:'https://en.wikipedia.org/wiki/'+author.wiki};
+  fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+author.wiki)
+    .then(function(r){if(!r.ok)throw 0;return r.json();})
+    .then(function(j){
+      var d={extract:j.extract||author.bio,thumb:(j.thumbnail&&j.thumbnail.source)||null,url:(j.content_urls&&j.content_urls.desktop&&j.content_urls.desktop.page)||fallback.url};
+      wikiCache[author.id]=d;render(d);
+    })
+    .catch(function(){wikiCache[author.id]=fallback;render(fallback);});
+}
+function loadGuten(author){
+  var box=document.getElementById('gutenBox');
+  var g=author.guten;
+  var cover='https://www.gutenberg.org/cache/epub/'+g.id+'/pg'+g.id+'.cover.medium.jpg';
+  var links='';
+  if(author.readUrl)links+='<a class="pill-link" href="'+escHTML(author.readUrl)+'" target="_blank" rel="noopener">'+escHTML(author.readLabel||'Read the full text')+' ↗</a>';
+  links+='<a class="pill-link" href="https://www.gutenberg.org/ebooks/'+g.id+'" target="_blank" rel="noopener">'+escHTML(author.gutenLabel||'Full text on Project Gutenberg')+' ↗</a>';
+  box.innerHTML='<img class="cover-img" src="'+cover+'" alt="Cover of '+escHTML(g.title)+'" onerror="this.remove()">'+
+    '<div class="wikitext" style="font-size:13.5px;color:var(--muted)">'+escHTML(g.title)+' ('+author.year+') — free, public domain.'+(author.note2?' '+escHTML(author.note2):'')+'</div>'+
+    '<div class="wikilinks">'+links+'</div>';
+}
+
+/* ================= music: scales, presets, score builder ================= */
+var SCALES={major:[0,2,4,5,7,9,11],minor:[0,2,3,5,7,8,10],pentaMajor:[0,2,4,7,9],pentaMinor:[0,3,5,7,10],dorian:[0,2,3,5,7,9,10]};
+var ROOTS=[['C',60],['D',62],['E',64],['F',65],['G',55],['A',57],['B',59]];
+var PRESETS={
+ classical:{label:'Classical',desc:'Pachelbel Canon, harp strings',tempo:72,scale:'major',root:'D',instr:'pluck',drums:false,swing:0,map:'longLow',vol:70,melody:'canon'},
+ lofi:{label:'Lo-fi Hip-hop',desc:'Dusty beat, mellow keys',tempo:74,scale:'pentaMinor',root:'A',instr:'keys',drums:true,swing:35,map:'longLow',vol:75,melody:'generated'},
+ jazz:{label:'Jazz Club',desc:'Brushed swing, wandering line',tempo:112,scale:'dorian',root:'F',instr:'keys',drums:true,swing:50,map:'walk',vol:70,melody:'generated'},
+ synthwave:{label:'Synthwave',desc:'Neon saws, driving pulse',tempo:104,scale:'minor',root:'E',instr:'saw',drums:true,swing:0,map:'longHigh',vol:65,melody:'generated'},
+ minimal:{label:'Minimal',desc:'Satie Gymnopédie on marimba',tempo:66,scale:'major',root:'D',instr:'marimba',drums:false,swing:0,map:'walk',vol:70,melody:'gymnopedie'}
+};
+
+/* ============ public-domain classical themes (compositions in the public domain;
+   encoded by ear as [semitones-from-root, duration-in-eighth-steps]) ============ */
+var MELODIES={
+ canon:{label:'Canon in D',composer:'Johann Pachelbel',year:'c. 1690',root:'D',tempo:72,
+  link:'https://imslp.org/wiki/Canon_and_Gigue_in_D_major_(Pachelbel%2C_Johann)',linkLabel:'Score on IMSLP',
+  notes:[[4,2],[2,2],[0,2],[-1,2],[-3,2],[-5,2],[-3,2],[-1,2],[0,2],[-1,2],[-3,2],[-5,2],[-7,2],[-8,2],[-7,2],[-10,2]],
+  bass:[0,-5,-3,-8,-7,0,-7,-5]},
+ ode:{label:'Ode to Joy',composer:'Ludwig van Beethoven',year:'1824',root:'G',tempo:100,
+  link:'https://imslp.org/wiki/Symphony_No.9%2C_Op.125_(Beethoven%2C_Ludwig_van)',linkLabel:'Score on IMSLP',
+  notes:[[4,2],[4,2],[5,2],[7,2],[7,2],[5,2],[4,2],[2,2],[0,2],[0,2],[2,2],[4,2],[4,3],[2,1],[2,4],[4,2],[4,2],[5,2],[7,2],[7,2],[5,2],[4,2],[2,2],[0,2],[0,2],[2,2],[4,2],[2,3],[0,1],[0,4]],
+  bass:[0,-5,-3,-5]},
+ jesu:{label:'Jesu, Joy of Man’s Desiring',composer:'Johann Sebastian Bach',year:'1723',root:'G',tempo:92,
+  link:'https://imslp.org/wiki/Herz_und_Mund_und_Tat_und_Leben%2C_BWV_147_(Bach%2C_Johann_Sebastian)',linkLabel:'Score on IMSLP',
+  notes:[[0,1],[2,1],[4,1],[7,1],[5,1],[5,1],[9,1],[7,1],[7,1],[12,1],[11,1],[12,1],[7,1],[4,1],[0,1],[2,1],[4,1],[5,1],[2,1],[0,2]],
+  bass:[0,-5,-3,-7]},
+ newworld:{label:'Largo from the New World Symphony',composer:'Antonín Dvořák',year:'1893',root:'C',tempo:60,
+  link:'https://imslp.org/wiki/Symphony_No.9%2C_Op.95_(Dvo%C5%99%C3%A1k%2C_Anton%C3%ADn)',linkLabel:'Score on IMSLP',
+  notes:[[4,2],[7,2],[7,4],[4,2],[2,2],[0,4],[2,2],[4,2],[7,2],[4,2],[2,4],[2,2],[0,6]],
+  bass:[0,0,-7,-5]},
+ morning:{label:'Morning Mood from Peer Gynt',composer:'Edvard Grieg',year:'1875',root:'E',tempo:84,
+  link:'https://imslp.org/wiki/Peer_Gynt_Suite_No.1%2C_Op.46_(Grieg%2C_Edvard)',linkLabel:'Score on IMSLP',
+  notes:[[7,1],[4,1],[2,1],[0,1],[2,1],[4,1],[7,1],[4,1],[2,1],[0,1],[2,1],[4,1],[7,1],[4,1],[7,1],[9,1],[4,1],[9,1],[7,1],[4,1],[2,1],[0,1],[2,1],[4,1]],
+  bass:[0,-5]},
+ greensleeves:{label:'Greensleeves',composer:'Traditional English',year:'16th century',root:'A',tempo:80,
+  link:'https://en.wikipedia.org/wiki/Greensleeves',linkLabel:'About this melody',
+  notes:[[0,2],[3,2],[5,2],[7,3],[8,1],[7,2],[5,2],[2,3],[-2,1],[-2,2],[0,2],[2,2],[3,3],[0,1],[0,2],[-1,2],[0,2],[2,3],[-1,1],[-5,4]],
+  bass:[0,-2,-4,-5]},
+ gymnopedie:{label:'Gymnopédie No. 1',composer:'Erik Satie',year:'1888',root:'D',tempo:66,
+  link:'https://imslp.org/wiki/3_Gymnop%C3%A9dies_(Satie%2C_Erik)',linkLabel:'Score on IMSLP',
+  notes:[[16,2],[19,2],[17,2],[16,2],[11,2],[9,2],[11,2],[12,2],[9,2],[7,4],[11,2],[12,2],[14,2],[9,2],[7,2],[9,2],[11,2],[7,4]],
+  bass:[0,-7]}
+};
+function midiToFreq(m){return 440*Math.pow(2,(m-69)/12);}
+function rootMidi(name){for(var i=0;i<ROOTS.length;i++)if(ROOTS[i][0]===name)return ROOTS[i][1];return 60;}
+
+/* ============ reading tones: how the passage is performed ============
+   A tone is a performance profile — the same notes read aloud differently.
+   tempoScale >1 = faster · artic = note length (staccato<1, legato>1) ·
+   gapS/gapP = breath at sentence/paragraph breaks (in steps) · floor/range =
+   dynamic floor and span · accent = attack on openings and Sparks · push =
+   accelerando through the middle of long sentences · ritard = slowing into
+   their final words · jitter = human timing looseness (s) · wet = reverb. */
+var TONES={
+ passionate:{label:'Passionate',adv:'passionately',desc:'Urgent, surging, hard accents',
+  tempoScale:1.07,artic:0.9,gapS:0.6,gapP:1.6,floor:0.58,range:0.42,accent:1.28,push:0.9,ritard:1.5,jitter:0.012,wet:0.22,octave:0,gapJitter:false},
+ matterOfFact:{label:'Matter-of-fact',adv:'matter-of-factly',desc:'Even, dry, unhurried and plain',
+  tempoScale:1.0,artic:0.72,gapS:1.0,gapP:2.0,floor:0.66,range:0.12,accent:1.05,push:1.0,ritard:1.0,jitter:0.004,wet:0.08,octave:0,gapJitter:false},
+ solemn:{label:'Solemn',adv:'solemnly',desc:'Slow, weighted, long breaths',
+  tempoScale:0.78,artic:1.18,gapS:2.2,gapP:3.6,floor:0.5,range:0.28,accent:1.1,push:1.0,ritard:1.7,jitter:0.008,wet:0.3,octave:-12,gapJitter:false},
+ suspenseful:{label:'Suspenseful',adv:'suspensefully',desc:'Hushed, uneven, coiled tight',
+  tempoScale:0.94,artic:0.6,gapS:1.6,gapP:2.8,floor:0.34,range:0.5,accent:1.38,push:0.9,ritard:1.35,jitter:0.02,wet:0.26,octave:0,gapJitter:true},
+ wistful:{label:'Wistful',adv:'wistfully',desc:'Soft, lingering, trailing off',
+  tempoScale:0.87,artic:1.28,gapS:1.8,gapP:3.0,floor:0.44,range:0.22,accent:1.0,push:1.0,ritard:1.6,jitter:0.01,wet:0.34,octave:0,gapJitter:false},
+ playful:{label:'Playful',adv:'playfully',desc:'Quick, bouncing, bright',
+  tempoScale:1.13,artic:0.62,gapS:0.8,gapP:1.8,floor:0.58,range:0.36,accent:1.3,push:0.94,ritard:1.15,jitter:0.015,wet:0.12,octave:0,gapJitter:false}
+};
+/* deterministic "human" jitter so live playback and the WAV render match exactly */
+function jit(seed){var x=Math.sin(seed*12.9898)*43758.5453;return (x-Math.floor(x))-0.5;}
+
+/* auto-detect a reading tone from the text's own punctuation and rhythm */
+function detectTone(analysis,rawText){
+  var st=analysis.stats;
+  if(!st.count)return{key:'matterOfFact',why:'nothing to read yet'};
+  var text=rawText||analysis.flat.map(function(x){return x.text;}).join(' ');
+  var n=st.count;
+  var ex=(text.match(/!/g)||[]).length/n, q=(text.match(/\?/g)||[]).length/n,
+      dash=(text.match(/[—–]/g)||[]).length/n, ell=(text.match(/…|\.\.\./g)||[]).length/n,
+      semi=(text.match(/;/g)||[]).length/n, comma=(text.match(/,/g)||[]).length/st.words;
+  var b1=st.hist[0]/n, b5=st.hist[4]/n;
+  var lens=analysis.flat.map(function(x){return x.words;}).sort(function(a,b){return a-b;});
+  var med=lens[Math.floor(lens.length/2)];   // median resists one giant sentence skewing the mean
+  var scores={
+    passionate:ex*2.2+dash*1.0+b5*1.6+(st.variety>60?0.8:0),
+    suspenseful:q*1.6+dash*1.4+b1*2.6+ell*1.5+(st.variety>55?0.6:0),
+    matterOfFact:((ex===0&&q===0)?2:0)+(st.variety<45?2:st.variety<60?0.8:0)+((st.avg>=5&&st.avg<=12)?1.5:0),
+    solemn:Math.min(semi,0.3)*1.8+(med>15?2:med>11?1:0)+(ex===0?0.8:0)+b5*1.4,
+    wistful:ell*2.4+comma*4+((st.avg>=10&&st.avg<=20)?0.7:0),
+    playful:ex*1.1+b1*2.0+(st.variety>65?1.2:0)+q*0.5
+  };
+  var best='matterOfFact',bv=-1;
+  Object.keys(scores).forEach(function(k){if(scores[k]>bv){bv=scores[k];best=k;}});
+  var WHY={passionate:'exclamations and surging long sentences',
+    suspenseful:'questions, dash-broken lines, and sharp short bursts',
+    matterOfFact:'even declaratives without exclamation',
+    solemn:'long, weighted sentences and formal balance',
+    wistful:'trailing pauses and soft, comma-slowed phrases',
+    playful:'quick bright bursts and lively variety'};
+  return{key:best,why:WHY[best]};
+}
+/* precedence: the student's explicit choice > the passage's curated hint > auto-detect */
+function resolveTone(track){
+  var key=settings().tone||'auto';
+  if(key!=='auto'&&TONES[key])return{key:key,prof:TONES[key],how:'chosen'};
+  if(track&&track.toneHint&&TONES[track.toneHint])return{key:track.toneHint,prof:TONES[track.toneHint],how:'suggested'};
+  var d=detectTone(track.analysis,track.raw);
+  return{key:d.key,prof:TONES[d.key],how:'auto',why:d.why};
+}
+
+/* per-word duration with rubato: long sentences push through their middle and
+   slow into their close — the shape of a voice reading a rolling sentence */
+function rubatoDt(step,tone,band,w,n){
+  var dt=step;
+  if(band>=4&&n>3){
+    if(w>n*0.25&&w<n*0.72)dt*=tone.push;
+    if(w>=n-3)dt*=1+(tone.ritard-1)*((w-(n-3)+1)/3);
+  }
+  return dt;
+}
+/* dynamics: floor + shaped range, accents on openings and Sparks, Crescendo swell */
+function toneVel(tone,band,w,n){
+  var v=tone.floor+tone.range*(0.55+0.35*Math.sin(w*0.9+1));
+  if(w===0)v*=tone.accent;
+  if(band===1)v*=tone.accent;
+  if(band===5&&n>1)v*=(0.7+0.55*(w/(n-1)));
+  return Math.min(1,v);
+}
+function sentenceGap(step,tone,sentIdx){
+  var g=tone.gapS*step;
+  if(tone.gapJitter)g*=1+Math.abs(jit(sentIdx*7.3))*1.2;   // uneven, held breaths
+  return g;
+}
+function buildScore(analysis,s,tone){
+  tone=tone||TONES.matterOfFact;
+  var beat=60/s.tempo,step=(beat/2)/(tone.tempoScale||1),swing=(s.swing||0)/100;
+  var scale=SCALES[s.scale]||SCALES.major,len=scale.length,rm=rootMidi(s.root);
+  function degToMidi(deg){var oct=Math.floor(deg/len),d=deg-oct*len;return rm+12*oct+scale[d];}
+  var mel=(s.melody&&s.melody!=='generated'&&MELODIES[s.melody])?MELODIES[s.melody]:null;
+  if(mel)return buildMelodyScore(analysis,s,mel,step,tone);
+  var events=[],spans=[],t=0.08,prevBand=0;
+  analysis.paras.forEach(function(row,pi){
+    row.forEach(function(sent){
+      var band=sent.band,n=sent.words,baseDeg;
+      if(s.map==='longLow')baseDeg=13-(band-1)*3;
+      else if(s.map==='longHigh')baseDeg=1+(band-1)*3;
+      else baseDeg=7+Math.round(5*Math.sin(sent.idx*1.7));
+      if(band<=1&&prevBand>=4)t+=1.5*step;            // the "Then silence." pause
+      var start=t;
+      var ARP=[0,2,4,2,5,4,2,0];
+      var bassAt=t;
+      for(var w=0;w<n;w++){
+        var dt=rubatoDt(step,tone,band,w,n);
+        var tw=t+((w%2)?step*swing*0.6:0)+jit(sent.idx*131+w)*2*tone.jitter;
+        var deg=baseDeg+ARP[w%ARP.length]+Math.floor(w/10);
+        var isLast=(w===n-1);
+        events.push({type:'note',t:Math.max(0.02,tw),freq:midiToFreq(degToMidi(deg)+tone.octave),
+          dur:(isLast?dt*2.2:dt*0.92)*tone.artic,vel:toneVel(tone,band,w,n)});
+        t+=dt;
+      }
+      events.push({type:'bass',t:bassAt,freq:midiToFreq(degToMidi(Math.max(0,baseDeg-7))-12+tone.octave),dur:Math.min(t-bassAt,12*step),vel:.5});
+      t+=sentenceGap(step,tone,sent.idx);
+      spans.push({idx:sent.idx,start:start,end:t});
+      prevBand=band;
+    });
+    t+=Math.max(0,(tone.gapP-tone.gapS))*step;         // extra breath between paragraphs
+  });
+  var total=t+1.2;
+  if(s.drums){
+    var k=0;
+    for(var bt=0.08;bt<total-1.2;bt+=step,k++){
+      var pos=k%8;
+      if(pos===0)events.push({type:'kick',t:bt,vel:.9});
+      if(pos===4){events.push({type:'kick',t:bt,vel:.6});events.push({type:'snare',t:bt,vel:.7});}
+      events.push({type:'hat',t:bt+((k%2)?step*swing*0.6:0),vel:(pos%2?0.10:0.16)});
+    }
+  }
+  return {events:events,spans:spans,total:total};
+}
+
+/* melody mode: each word plays the next note of a public-domain score; the melody
+   supplies the pitches while sentence length shapes phrasing and dynamics —
+   Sparks are accented, Crescendos swell word by word, sentence breaks are rests. */
+function buildMelodyScore(analysis,s,mel,step,tone){
+  tone=tone||TONES.matterOfFact;
+  var rm=rootMidi(s.root);
+  var events=[],spans=[],t=0.08,mi=0,si=0,prevBand=0;
+  analysis.paras.forEach(function(row){
+    row.forEach(function(sent){
+      var band=sent.band,n=sent.words;
+      if(band<=1&&prevBand>=4)t+=1.5*step;             // the "Then silence." pause
+      var start=t,bassAt=t;
+      var bsemi=mel.bass[si%mel.bass.length];si++;
+      for(var w=0;w<n;w++){
+        var note=mel.notes[mi%mel.notes.length];mi++;
+        var dt=rubatoDt(note[1]*step,tone,band,w,n);
+        var tw=t+jit(sent.idx*131+w)*2*tone.jitter;
+        var isLast=(w===n-1);
+        events.push({type:'note',t:Math.max(0.02,tw),freq:midiToFreq(rm+note[0]+tone.octave),
+          dur:(isLast?dt*1.8:dt*0.95)*tone.artic,vel:toneVel(tone,band,w,n)});
+        t+=dt;
+      }
+      events.push({type:'bass',t:bassAt,freq:midiToFreq(rm+bsemi-12+tone.octave),dur:Math.min(t-bassAt,16*step),vel:.5});
+      t+=sentenceGap(step,tone,sent.idx);
+      spans.push({idx:sent.idx,start:start,end:t});
+      prevBand=band;
+    });
+    t+=Math.max(0,(tone.gapP-tone.gapS))*step;         // extra breath between paragraphs
+  });
+  var total=t+1.2;
+  if(s.drums){
+    var k2=0;
+    for(var bt=0.08;bt<total-1.2;bt+=step,k2++){
+      var pos=k2%8,sw=(s.swing||0)/100;
+      if(pos===0)events.push({type:'kick',t:bt,vel:.9});
+      if(pos===4){events.push({type:'kick',t:bt,vel:.6});events.push({type:'snare',t:bt,vel:.7});}
+      events.push({type:'hat',t:bt+((k2%2)?step*sw*0.6:0),vel:(pos%2?0.10:0.16)});
+    }
+  }
+  return {events:events,spans:spans,total:total};
+}
+
+/* ================= voices (work on both live and offline contexts) ================= */
+function noiseBuffer(ctx){
+  if(ctx.__noise)return ctx.__noise;
+  var b=ctx.createBuffer(1,ctx.sampleRate*1.2,ctx.sampleRate),d=b.getChannelData(0);
+  for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  ctx.__noise=b;return b;
+}
+function scheduleEvent(ctx,dest,wet,ev,t0,instr){
+  var t=t0+ev.t,v=ev.vel||0.7;
+  function envGain(peak,att,stopAt){
+    var g=ctx.createGain();g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(Math.max(peak,0.0002),t+att);
+    g.gain.exponentialRampToValueAtTime(0.0001,stopAt);
+    g.connect(dest);if(wet)g.connect(wet);
+    return g;
+  }
+  if(ev.type==='note'){
+    var dur=ev.dur;
+    if(instr==='pluck'){
+      var o=ctx.createOscillator();o.type='triangle';o.frequency.setValueAtTime(ev.freq,t);
+      var f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(3400,t);
+      var g=envGain(0.32*v,0.006,t+Math.min(dur*1.6,2.2));
+      o.connect(f);f.connect(g);o.start(t);o.stop(t+Math.min(dur*1.6,2.2)+0.05);
+    }else if(instr==='keys'){
+      var o1=ctx.createOscillator();o1.type='sine';o1.frequency.setValueAtTime(ev.freq,t);
+      var o2=ctx.createOscillator();o2.type='triangle';o2.frequency.setValueAtTime(ev.freq*2,t);
+      var g1=envGain(0.30*v,0.01,t+dur+0.35),g2=envGain(0.08*v,0.01,t+dur*0.6+0.1);
+      o1.connect(g1);o2.connect(g2);o1.start(t);o2.start(t);o1.stop(t+dur+0.45);o2.stop(t+dur+0.45);
+    }else if(instr==='marimba'){
+      var o1=ctx.createOscillator();o1.type='sine';o1.frequency.setValueAtTime(ev.freq,t);
+      var o2=ctx.createOscillator();o2.type='sine';o2.frequency.setValueAtTime(ev.freq*4.2,t);
+      var g1=envGain(0.34*v,0.004,t+0.5),g2=envGain(0.10*v,0.002,t+0.12);
+      o1.connect(g1);o2.connect(g2);o1.start(t);o2.start(t);o1.stop(t+0.6);o2.stop(t+0.2);
+    }else if(instr==='pad'){
+      var o1=ctx.createOscillator();o1.type='sawtooth';o1.frequency.setValueAtTime(ev.freq,t);
+      var o2=ctx.createOscillator();o2.type='sawtooth';o2.frequency.setValueAtTime(ev.freq*1.004,t);
+      var f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(1100,t);
+      var g=envGain(0.16*v,0.14,t+dur+0.5);
+      o1.connect(f);o2.connect(f);f.connect(g);o1.start(t);o2.start(t);o1.stop(t+dur+0.6);o2.stop(t+dur+0.6);
+    }else{ // saw lead
+      var o=ctx.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(ev.freq,t);
+      var f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(600,t);
+      f.frequency.exponentialRampToValueAtTime(2600,t+0.05);f.frequency.exponentialRampToValueAtTime(700,t+dur);
+      var g=envGain(0.22*v,0.012,t+dur+0.15);
+      o.connect(f);f.connect(g);o.start(t);o.stop(t+dur+0.25);
+    }
+  }else if(ev.type==='bass'){
+    var o=ctx.createOscillator();o.type='sine';o.frequency.setValueAtTime(ev.freq,t);
+    var g=envGain(0.28,0.02,t+ev.dur+0.2);
+    o.connect(g);o.start(t);o.stop(t+ev.dur+0.3);
+  }else if(ev.type==='kick'){
+    var o=ctx.createOscillator();o.type='sine';
+    o.frequency.setValueAtTime(120,t);o.frequency.exponentialRampToValueAtTime(44,t+0.11);
+    var g=envGain(0.75*v,0.004,t+0.20);
+    o.connect(g);o.start(t);o.stop(t+0.25);
+  }else if(ev.type==='snare'){
+    var src=ctx.createBufferSource();src.buffer=noiseBuffer(ctx);
+    var f=ctx.createBiquadFilter();f.type='highpass';f.frequency.setValueAtTime(1700,t);
+    var g=envGain(0.30*v,0.003,t+0.16);
+    src.connect(f);f.connect(g);src.start(t,Math.random()*0.4);src.stop(t+0.2);
+  }else if(ev.type==='hat'){
+    var src=ctx.createBufferSource();src.buffer=noiseBuffer(ctx);
+    var f=ctx.createBiquadFilter();f.type='highpass';f.frequency.setValueAtTime(7200,t);
+    var g=envGain(0.5*v,0.002,t+0.05);
+    src.connect(f);f.connect(g);src.start(t,Math.random()*0.4);src.stop(t+0.08);
+  }
+}
+function buildGraph(ctx,vol,withAnalyser,wet){
+  var master=ctx.createGain();master.gain.value=(vol/100)*0.9;
+  var comp=ctx.createDynamicsCompressor();
+  var delay=ctx.createDelay(1);delay.delayTime.value=0.27;
+  var fb=ctx.createGain();fb.gain.value=0.3;
+  var wetOut=ctx.createGain();wetOut.gain.value=(wet==null?0.16:wet);
+  delay.connect(fb);fb.connect(delay);delay.connect(wetOut);wetOut.connect(master);
+  master.connect(comp);
+  var analyser=null;
+  if(withAnalyser){analyser=ctx.createAnalyser();analyser.fftSize=256;comp.connect(analyser);analyser.connect(ctx.destination);}
+  else comp.connect(ctx.destination);
+  return {master:master,wet:delay,wetGain:wetOut,analyser:analyser};
+}
+
+/* ================= live playback controller ================= */
+var live={ctx:null,graph:null,bus:null,playing:false,raf:0,spans:[],prefix:'',start:0,total:0,lastIdx:-1};
+function stopPlayback(){
+  if(live.bus){try{live.bus.gain.setTargetAtTime(0.0001,live.ctx.currentTime,0.03);}catch(e){}
+    (function(b){setTimeout(function(){try{b.disconnect();}catch(e){}},200);})(live.bus);live.bus=null;}
+  if(live.raf)cancelAnimationFrame(live.raf);
+  clearPlayingMarks();
+  miniViz.unmount();
+  live.playing=false;live.lastIdx=-1;
+  var np=document.getElementById('nowPlaying');if(np)np.textContent='Nothing playing — the visualizer sleeps.';
+  drawIdleViz();
+}
+function clearPlayingMarks(){document.querySelectorAll('.heat.playing').forEach(function(el){el.classList.remove('playing');});}
+function playTrack(track){
+  stopPlayback();
+  if(!track||!track.analysis||!track.analysis.flat.length){toast('Nothing to play yet — add some sentences first.');return;}
+  if(!live.ctx){live.ctx=new (window.AudioContext||window.webkitAudioContext)();}
+  if(live.ctx.state==='suspended')live.ctx.resume();
+  if(!live.graph)live.graph=buildGraph(live.ctx,settings().vol,true);
+  live.graph.master.gain.value=(settings().vol/100)*0.9;
+  var tr=resolveTone(track);
+  live.graph.wetGain.gain.value=tr.prof.wet;
+  var bus=live.ctx.createGain();bus.gain.value=1;bus.connect(live.graph.master);
+  var busWet=live.ctx.createGain();busWet.gain.value=1;busWet.connect(live.graph.wet);
+  var score=buildScore(track.analysis,settings(),tr.prof);
+  var t0=live.ctx.currentTime+0.1;
+  score.events.forEach(function(ev){scheduleEvent(live.ctx,bus,busWet,ev,t0,settings().instr);});
+  live.bus=bus;live.playing=true;live.spans=score.spans;live.prefix=track.prefix;live.start=t0;live.total=score.total;
+  miniViz.mount(track.prefix);
+  var howNote=tr.how==='auto'?' (auto — '+tr.why+')':tr.how==='suggested'?' (suggested)':'';
+  var np=document.getElementById('nowPlaying');if(np)np.textContent='Playing: '+track.label+' · read '+tr.prof.adv+howNote;
+  tickPlayback();
+}
+function tickPlayback(){
+  if(!live.playing)return;
+  var el=live.ctx.currentTime-live.start;
+  if(el>live.total){stopPlayback();return;}
+  var cur=-1;
+  for(var i=0;i<live.spans.length;i++){if(el>=live.spans[i].start&&el<live.spans[i].end){cur=live.spans[i].idx;break;}}
+  if(cur!==live.lastIdx){
+    clearPlayingMarks();
+    if(cur>=0){var span=document.getElementById(live.prefix+'-s'+cur);if(span)span.classList.add('playing');}
+    live.lastIdx=cur;
+  }
+  drawViz();
+  live.raf=requestAnimationFrame(tickPlayback);
+}
+
+/* ================= visualizer ================= */
+var VIZ_COLORS=['#FFE08A','#A9D9F0','#BFE0A8','#F7B8C4','#F49B7A'];
+/* the travelling mini-visualizer: one shared element, mounted above whichever passage is playing */
+var miniViz=(function(){
+  var wrap=document.createElement('div');wrap.className='mini-viz';wrap.setAttribute('aria-hidden','true');
+  var c=document.createElement('canvas');wrap.appendChild(c);
+  return {wrap:wrap,canvas:c,
+    mount:function(prefix){
+      var anchor=null;
+      if(prefix==='room')anchor=document.getElementById('roomPassage');
+      else if(prefix==='my')anchor=document.getElementById('myHeat');
+      else if(prefix==='demo')anchor=document.getElementById('demoText');
+      if(!anchor){this.unmount();return;}
+      anchor.parentNode.insertBefore(wrap,anchor);
+      wrap.classList.add('on');
+    },
+    unmount:function(){wrap.classList.remove('on');if(wrap.parentNode)wrap.parentNode.removeChild(wrap);}
+  };
+})();
+function sizeCanvas(c,cssH){var w=c.clientWidth||300;if(c.width!==w*2)c.width=w*2;var hh=cssH*2;if(c.height!==hh)c.height=hh;return c;}
+function vizTargets(){
+  var out=[];
+  var main=document.getElementById('viz');if(main)out.push(sizeCanvas(main,120));
+  if(miniViz.wrap.classList.contains('on'))out.push(sizeCanvas(miniViz.canvas,56));
+  return out;
+}
+function paintBars(c,data,bandColor){
+  var g=c.getContext('2d');
+  g.clearRect(0,0,c.width,c.height);
+  var bars=48,bw=c.width/bars;
+  for(var i=0;i<bars;i++){
+    var v=data[Math.floor(i*data.length/bars/1.4)]/255;
+    var h=Math.max(4,v*c.height*0.92);
+    g.fillStyle=i%4===0?bandColor:'rgba(159,224,183,'+(0.25+v*0.7)+')';
+    g.beginPath();g.roundRect(i*bw+2,c.height-h,bw-4,h,6);g.fill();
+  }
+}
+function drawViz(){
+  if(!live.graph||!live.graph.analyser)return;
+  var a=live.graph.analyser;
+  var data=new Uint8Array(a.frequencyBinCount);a.getByteFrequencyData(data);
+  var bandColor=VIZ_COLORS[2];
+  if(live.lastIdx>=0){var s=curTrack&&curTrack.analysis.flat[live.lastIdx];if(s)bandColor=VIZ_COLORS[s.band-1];}
+  vizTargets().forEach(function(c){paintBars(c,data,bandColor);});
+}
+function drawIdleViz(){
+  vizTargets().forEach(function(c){
+    var g=c.getContext('2d');
+    g.clearRect(0,0,c.width,c.height);
+    g.fillStyle='rgba(159,224,183,.25)';
+    for(var i=0;i<48;i++){var bw=c.width/48;g.beginPath();g.roundRect(i*bw+2,c.height-6,bw-4,4,2);g.fill();}
+  });
+}
+
+/* ================= WAV render + encode ================= */
+function exportWAV(track){
+  if(!track||!track.analysis.flat.length){toast('Nothing to render — add some sentences first.');return;}
+  toast('Rendering audio…');
+  var s=settings(),tr=resolveTone(track),score=buildScore(track.analysis,s,tr.prof),sr=44100;
+  var off=new OfflineAudioContext(2,Math.ceil((score.total+0.6)*sr),sr);
+  var g=buildGraph(off,s.vol,false,tr.prof.wet);
+  score.events.forEach(function(ev){scheduleEvent(off,g.master,g.wet,ev,0.05,s.instr);});
+  off.startRendering().then(function(buf){
+    downloadBlob(encodeWavBlob(buf),slugify(state.name,'student')+'-write-music.wav');
+    toast('WAV downloaded — '+Math.round(score.total)+' seconds of your sentences.');
+  }).catch(function(){toast('Audio render failed in this browser.');});
+}
+function encodeWavBlob(buf){
+  var ch=buf.numberOfChannels,sr=buf.sampleRate,n=buf.length,bytes=44+n*ch*2;
+  var ab=new ArrayBuffer(bytes),dv=new DataView(ab),p=0;
+  function wstr(s){for(var i=0;i<s.length;i++)dv.setUint8(p++,s.charCodeAt(i));}
+  function w32(v){dv.setUint32(p,v,true);p+=4;} function w16(v){dv.setUint16(p,v,true);p+=2;}
+  wstr('RIFF');w32(bytes-8);wstr('WAVE');wstr('fmt ');w32(16);w16(1);w16(ch);w32(sr);w32(sr*ch*2);w16(ch*2);w16(16);wstr('data');w32(n*ch*2);
+  var chans=[];for(var c=0;c<ch;c++)chans.push(buf.getChannelData(c));
+  for(var i=0;i<n;i++)for(var c2=0;c2<ch;c2++){var v=Math.max(-1,Math.min(1,chans[c2][i]));dv.setInt16(p,v<0?v*0x8000:v*0x7FFF,true);p+=2;}
+  return new Blob([ab],{type:'audio/wav'});
+}
+
+/* ================= the exported report ================= */
+var REFLECT_PROMPTS=[
+ ['Reading like a musician','Which Library passage surprised you most when you heard it played? What did the music reveal about that writer’s style that silent reading hid?'],
+ ['Comparing two voices','Pick two authors with very different heat maps. How does each writer use short sentences differently — and when does each one reach for a long sentence?'],
+ ['Your own soundtrack','Where does your writing drone on one color? Where does it already sing? Quote a specific sentence.'],
+ ['One revision move','Name one concrete change you will make to your draft — and why that move, and where.']
+];
+function heatHTMLInline(analysis,fontSize){
+  var out='';
+  analysis.paras.forEach(function(row){
+    out+='<p style="margin:0 0 1.1em">';
+    row.forEach(function(s,i){
+      var b=BANDS[s.band-1];
+      out+='<span style="background:'+b.bg+';color:'+b.ink+';padding:2px 6px;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone">'+escHTML(s.text)+
+        '<sup style="font-size:.6em;font-weight:700;opacity:.75"> '+s.words+'</sup></span> ';
+    });
+    out+='</p>';
+  });
+  return '<div style="font-family:Georgia,serif;font-size:'+(fontSize||16)+'px;line-height:2.1">'+out+'</div>';
+}
+function buildReportHTML(){
+  var name=escHTML(state.name||'Student'),when=new Date().toLocaleString();
+  var a=analyze(state.text),st=a.stats,s=settings();
+  var legend=BANDS.map(function(b){return '<span style="display:inline-block;background:'+b.bg+';color:'+b.ink+';border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;margin:0 6px 6px 0">'+b.label+' · '+b.range+'</span>';}).join('');
+  var statRow=!st.count?'<p style="color:#5F7266">No writing was analyzed yet.</p>':
+    '<table style="border-collapse:collapse;width:100%;margin:14px 0"><tr>'+
+    [['Sentences',st.count],['Words',st.words],['Average length',st.avg.toFixed(1)+' words'],['Shortest / longest',st.min+' / '+st.max],['Variety score',st.variety+'/100']].map(function(pr){
+      return '<td style="border:1px solid #E3DCC8;padding:10px 12px;text-align:center"><div style="font-size:20px;font-weight:700;color:#12351F;font-family:Georgia,serif">'+pr[1]+'</div><div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#93A398">'+pr[0]+'</div></td>';}).join('')+'</tr></table>';
+  var hist='';
+  if(st.count){
+    var maxH=Math.max.apply(null,st.hist.concat([1]));
+    hist='<div style="margin:8px 0 18px">'+st.hist.map(function(h,i){
+      return '<div style="display:flex;align-items:center;gap:10px;margin:4px 0"><span style="width:110px;font-size:12px;font-weight:700;color:#5F7266">'+BANDS[i].label+' ('+BANDS[i].range+')</span><span style="display:inline-block;height:16px;border-radius:8px;background:'+BANDS[i].bg+';width:'+Math.max(2,Math.round(h/maxH*60))+'%"></span><span style="font-size:12px;color:#5F7266">'+h+'</span></div>';
+    }).join('')+'</div>';
+  }
+  var refl=REFLECT_PROMPTS.map(function(pr,i){
+    var ans=state['r'+(i+1)];
+    return '<div style="margin:16px 0"><div style="font-weight:700;color:#12351F">'+(i+1)+'. '+escHTML(pr[0])+'</div><div style="font-size:12.5px;color:#93A398;margin:2px 0 6px">'+escHTML(pr[1])+'</div><div style="white-space:pre-wrap;background:#FAF5E9;border:1px solid #E3DCC8;border-radius:10px;padding:12px 14px">'+(ans?escHTML(ans):'<span style="color:#93A398">(not answered)</span>')+'</div></div>';
+  }).join('');
+  var melName=(s.melody&&s.melody!=='generated'&&MELODIES[s.melody])?MELODIES[s.melody].label+' ('+MELODIES[s.melody].composer+', public domain)':'Generated from sentence length';
+  var toneName;
+  if(s.tone&&s.tone!=='auto'&&TONES[s.tone])toneName=TONES[s.tone].label+' (chosen)';
+  else if(st.count){var td=detectTone(a,state.text);toneName='Auto — read as '+TONES[td.key].label.toLowerCase()+' ('+td.why+')';}
+  else toneName='Auto';
+  var music='Reading tone: '+escHTML(toneName)+' · Style preset: '+escHTML((PRESETS[s.preset]&&PRESETS[s.preset].label)||'Custom')+' · Melody: '+escHTML(melName)+' · Tempo '+s.tempo+' BPM · Key of '+escHTML(s.root)+' · Scale: '+escHTML(s.scale)+' · Instrument: '+escHTML(s.instr)+' · Drums '+(s.drums?'on':'off')+' · Swing '+s.swing+'% · Pitch mapping: '+escHTML(s.map);
+  return '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
+   '<title>Write Music report — '+name+'</title><style>body{margin:0;background:#FAF5E9;color:#1C2B22;padding:36px 18px;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6}'+
+   '.card{max-width:800px;margin:0 auto;background:#FFFDF6;border:1px solid #E3DCC8;border-radius:18px;padding:36px 40px;box-shadow:0 8px 30px rgba(18,53,31,.08)}'+
+   'h1,h2{font-family:Georgia,serif;font-style:normal;color:#12351F}h1{margin:0 0 4px;font-size:30px}h2{font-size:19px;margin:28px 0 8px;border-bottom:2px solid #E3DCC8;padding-bottom:6px}'+
+   '.meta{color:#5F7266;font-size:14px}footer{margin-top:32px;padding-top:16px;border-top:1px solid #E3DCC8;color:#5F7266;font-size:12px}'+
+   '@media print{body{background:#fff;padding:0}.card{box-shadow:none;border:none}}</style></head><body><div class="card">'+
+   '<h1>Write Music — The Sentence Sound Lab</h1><div class="meta">'+name+' · '+escHTML(when)+'</div>'+
+   '<h2>The heat map legend</h2><div>'+legend+'</div>'+
+   '<h2>My writing, painted by sentence length</h2>'+(st.count?heatHTMLInline(a,15):'<p style="color:#5F7266">(no writing yet)</p>')+
+   '<h2>The numbers</h2>'+statRow+hist+(st.count?'<p style="font-weight:600;color:#12351F">Reading: '+escHTML(st.verdict)+'</p>':'')+
+   '<h2>My soundtrack settings</h2><p style="font-size:13.5px;color:#5F7266">'+music+'</p>'+
+   '<h2>Reflections</h2>'+refl+
+   '<footer>Generated with Write Music — The Sentence Sound Lab · built on Gary Provost’s sentence-rhythm principle from "100 Ways to Improve Your Writing" (1985) · an activity by Marc Watkins, University of Mississippi · Built with AI assistance (Claude), human-reviewed · CC BY 4.0 · Student work stays in the student’s browser; this report was exported deliberately by the student.</footer>'+
+   '</div></body></html>';
+}
+function buildCopySummary(){
+  var a=analyze(state.text),st=a.stats;
+  var lines=['WRITE MUSIC — THE SENTENCE SOUND LAB','Student: '+(state.name||'(unnamed)')+' · '+new Date().toLocaleString(),''];
+  if(st.count){
+    lines.push('Sentences: '+st.count+' · Words: '+st.words+' · Avg length: '+st.avg.toFixed(1)+' · Shortest/longest: '+st.min+'/'+st.max);
+    lines.push('Variety score: '+st.variety+'/100 — '+st.verdict);
+    lines.push('Distribution: '+BANDS.map(function(b,i){return b.label+' '+st.hist[i];}).join(' · '));
+  } else lines.push('(no writing analyzed yet)');
+  REFLECT_PROMPTS.forEach(function(pr,i){lines.push('','['+(i+1)+'] '+pr[0]+':',state['r'+(i+1)]||'(not answered)');});
+  return lines.join('\n');
+}
+
+/* ================= state + init ================= */
+function seed(){return {name:'',text:'',r1:'',r2:'',r3:'',r4:'',visited:[],settings:Object.assign({},PRESETS.classical,{preset:'classical',tone:'auto'})};}
+var store=makeStore('write-music-lab-v1',seed);
+var state=store.load();
+if(!state.settings||typeof state.settings!=='object')state.settings=seed().settings;
+state.settings=Object.assign({},seed().settings,state.settings);
+function settings(){return state.settings;}
+var savedFlashEl=document.getElementById('savedFlash'),flashT;
+function persist(){store.save(state);if(savedFlashEl){savedFlashEl.textContent='Saved ✓';savedFlashEl.style.opacity='1';clearTimeout(flashT);flashT=setTimeout(function(){savedFlashEl.style.opacity='0';},1200);}}
+
+var curTrack=null;
+var demoAnalysis=analyze(DEMO_TEXT);
+var MONOTONE_SAMPLE='The bell rang at noon. The students left the room. The hallway filled with noise. The lockers slammed open shut. The day dragged on slow. The clock refused to move.';
+
+function init(){
+  /* legend */
+  var lg=document.getElementById('legendGrid');
+  BANDS.forEach(function(b){
+    var d=document.createElement('div');d.className='legend-card';
+    d.innerHTML='<span class="legend-chip" style="background:'+b.bg+';color:'+b.ink+'">'+b.label+'</span><div class="range">'+b.range+'</div><p>'+b.desc+'</p>';
+    lg.appendChild(d);
+  });
+  /* demo */
+  renderHeat(demoAnalysis,document.getElementById('demoText'),'demo');
+  curTrack={label:'The demo paragraph',analysis:demoAnalysis,prefix:'demo'};
+  document.getElementById('heroPlayBtn').addEventListener('click',function(){
+    curTrack={label:'The demo paragraph',analysis:demoAnalysis,prefix:'demo'};playTrack(curTrack);
+  });
+  document.getElementById('countToggle').addEventListener('click',function(){
+    var on=document.body.classList.toggle('show-counts');
+    this.setAttribute('aria-pressed',on?'true':'false');
+    this.textContent=on?'123 Hide word counts':'123 Show word counts';
+  });
+  /* author grid */
+  var grid=document.getElementById('authorGrid');
+  AUTHORS.forEach(function(a){
+    var btn=document.createElement('button');btn.className='author-card';btn.type='button';
+    btn.setAttribute('aria-label','Open '+a.name+', '+a.work);
+    var initials=a.name.split(' ').map(function(w){return w[0];}).join('');
+    var visited=state.visited.indexOf(a.id)>=0;
+    btn.innerHTML='<span class="band">'+BANDS.map(function(b){return '<i style="background:'+b.bg+'"></i>';}).join('')+'</span>'+
+      '<span class="author-photo-fallback" id="ph-'+a.id+'">'+initials+'</span>'+
+      '<span class="author-meta"><h3>'+a.name+(visited?'<span class="visited-dot" title="visited"></span>':'')+'</h3><span class="years">'+a.years+'</span><span class="worktitle">'+a.work+' ('+a.year+')</span><span class="listen">Open the reading room →</span></span>';
+    btn.addEventListener('click',function(){openRoom(a);});
+    grid.appendChild(btn);
+    /* lazy portrait from Wikipedia */
+    fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+a.wiki).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
+      wikiCache[a.id]={extract:j.extract||a.bio,thumb:(j.thumbnail&&j.thumbnail.source)||null,url:(j.content_urls&&j.content_urls.desktop&&j.content_urls.desktop.page)||('https://en.wikipedia.org/wiki/'+a.wiki)};
+      if(j.thumbnail&&j.thumbnail.source){
+        var ph=document.getElementById('ph-'+a.id);
+        if(ph){
+          var small=j.thumbnail.source,big=small.replace(/\/(\d+)px-/,'/480px-');
+          var img=document.createElement('img');img.className='author-photo';img.alt='Portrait of '+a.name;
+          img.onerror=function(){
+            if(img.src!==small){img.src=small;}          // 480px upscale missing → original thumb
+            else{img.replaceWith(ph);}                    // both failed → back to the monogram
+          };
+          img.src=big;ph.replaceWith(img);
+        }
+      }
+    }).catch(function(){});
+  });
+  document.getElementById('roomClose').addEventListener('click',function(){
+    stopPlayback();document.getElementById('readingRoom').classList.remove('open');
+  });
+  /* your writing */
+  var nameEl=document.getElementById('studentName'),textEl=document.getElementById('studentText');
+  nameEl.value=state.name;textEl.value=state.text;
+  nameEl.addEventListener('input',function(){state.name=nameEl.value;persist();});
+  var deb;
+  function refreshMine(){
+    var a=analyze(state.text);
+    renderHeat(a,document.getElementById('myHeat'),'my');
+    renderStats(a,document.getElementById('myStats'),document.getElementById('myHisto'),document.getElementById('myVerdict'));
+    if(a.stats.count>=2){
+      var d=detectTone(a,state.text);
+      document.getElementById('myVerdict').textContent=a.stats.verdict+' · Read aloud, this leans '+TONES[d.key].label.toLowerCase()+' — '+d.why+'.';
+    }
+    return a;
+  }
+  textEl.addEventListener('input',function(){
+    state.text=textEl.value;persist();
+    clearTimeout(deb);deb=setTimeout(refreshMine,250);
+  });
+  refreshMine();
+  document.getElementById('uploadBtn').addEventListener('click',function(){document.getElementById('fileInput').click();});
+  document.getElementById('fileInput').addEventListener('change',function(){
+    var f=this.files&&this.files[0];if(!f)return;
+    if(f.size>400000){toast('That file is quite large — pick a passage under ~400 KB.');return;}
+    var rd=new FileReader();
+    rd.onload=function(){
+      var incoming=String(rd.result||'');
+      if(state.text.trim()&&!confirm('Replace your current writing with the uploaded file?'))return;
+      state.text=incoming;textEl.value=incoming;persist();refreshMine();toast('Uploaded — heat map painted.');
+    };
+    rd.readAsText(f);this.value='';
+  });
+  document.getElementById('sampleBtn').addEventListener('click',function(){
+    if(state.text.trim()&&!confirm('Replace your current writing with the monotone sample?'))return;
+    state.text=MONOTONE_SAMPLE;textEl.value=MONOTONE_SAMPLE;persist();refreshMine();
+    toast('Six sentences, six words each — listen to it drone.');
+  });
+  function myTrack(){var a=refreshMine();return {label:(state.name||'My')+' writing',analysis:a,prefix:'my',raw:state.text};}
+  document.getElementById('myPlay').addEventListener('click',function(){curTrack=myTrack();playTrack(curTrack);});
+  document.getElementById('myStop').addEventListener('click',stopPlayback);
+  /* studio */
+  buildStudio();
+  document.getElementById('studioPlay').addEventListener('click',function(){
+    if(state.text.trim())curTrack=myTrack();
+    playTrack(curTrack);
+  });
+  document.getElementById('studioStop').addEventListener('click',stopPlayback);
+  drawIdleViz();
+  /* reflections */
+  ['r1','r2','r3','r4'].forEach(function(k){
+    var el=document.getElementById(k);el.value=state[k];
+    el.addEventListener('input',function(){state[k]=el.value;persist();});
+  });
+  /* export */
+  document.getElementById('expHTML').addEventListener('click',function(){
+    downloadHTML(buildReportHTML(),slugify(state.name,'student')+'-write-music-report.html');toast('Report downloaded.');
+  });
+  document.getElementById('expPDF').addEventListener('click',function(){printReportWindow(buildReportHTML());});
+  document.getElementById('expPrint').addEventListener('click',function(){printReportWindow(buildReportHTML());});
+  document.getElementById('expCopy').addEventListener('click',function(){
+    copyText(buildCopySummary(),function(){toast('Summary copied to clipboard.');},function(){toast('Copy failed in this browser.');});
+  });
+  document.getElementById('expWAV').addEventListener('click',function(){
+    var track=state.text.trim()?{label:'My writing',analysis:analyze(state.text),prefix:'my'}:curTrack;
+    exportWAV(track);
+  });
+  document.getElementById('resetBtn').addEventListener('click',function(){
+    if(confirm('Clear your name, writing, and reflections from this browser? This cannot be undone.')){store.reset();location.reload();}
+  });
+}
+
+/* ================= reading room ================= */
+function openRoom(a){
+  stopPlayback();
+  var room=document.getElementById('readingRoom');room.classList.add('open');
+  document.getElementById('roomTitle').textContent=a.name+' — '+a.work;
+  document.getElementById('roomSub').textContent=a.years+' · published '+a.year+' · public domain';
+  document.getElementById('roomNote').textContent=a.note;
+  var suggested=PRESETS[a.preset],toneS=TONES[a.tone];
+  document.getElementById('roomStyleNote').textContent=(toneS?('Read '+toneS.adv+' — '+toneS.desc.toLowerCase()+'. '):'')+(suggested?('Suggested Studio style: '+suggested.label+'.'):'');
+  var analysis=analyze(a.text);
+  renderHeat(analysis,document.getElementById('roomPassage'),'room');
+  renderStats(analysis,document.getElementById('roomStats'),document.getElementById('roomHisto'),null);
+  curTrack={label:a.name+' — '+a.work,analysis:analysis,prefix:'room',toneHint:a.tone,raw:a.text};
+  document.getElementById('roomPlay').onclick=function(){curTrack={label:a.name+' — '+a.work,analysis:analysis,prefix:'room',toneHint:a.tone,raw:a.text};playTrack(curTrack);};
+  document.getElementById('roomStop').onclick=stopPlayback;
+  loadWiki(a);loadGuten(a);
+  if(state.visited.indexOf(a.id)<0){state.visited.push(a.id);persist();}
+  room.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ================= studio wiring ================= */
+function buildStudio(){
+  var row=document.getElementById('presetRow');
+  Object.keys(PRESETS).forEach(function(k){
+    var p=PRESETS[k];
+    var b=document.createElement('button');b.type='button';b.className='preset-btn';b.dataset.preset=k;
+    b.innerHTML='<span>'+p.label+'</span><small>'+p.desc+'</small>';
+    b.addEventListener('click',function(){
+      state.settings=Object.assign({},p,{preset:k});persist();syncStudio();
+      toast(p.label+' loaded — every dial is still yours.');
+    });
+    row.appendChild(b);
+  });
+  var rootSel=document.getElementById('ctlRoot');
+  ROOTS.forEach(function(r){var o=document.createElement('option');o.value=r[0];o.textContent=r[0];rootSel.appendChild(o);});
+  var melSel=document.getElementById('ctlMelody');
+  Object.keys(MELODIES).forEach(function(k){
+    var m=MELODIES[k],o=document.createElement('option');o.value=k;o.textContent=m.label+' — '+m.composer;melSel.appendChild(o);
+  });
+  var toneRow=document.getElementById('toneRow');
+  [['auto','Auto','Let the passage choose — punctuation and rhythm decide']].concat(Object.keys(TONES).map(function(k){return [k,TONES[k].label,TONES[k].desc];})).forEach(function(tr){
+    var b=document.createElement('button');b.type='button';b.className='tone-btn';b.dataset.tone=tr[0];
+    b.textContent=tr[1];b.title=tr[2];
+    b.addEventListener('click',function(){
+      settings().tone=tr[0];persist();syncStudio();
+      toast(tr[0]==='auto'?'Auto — each passage will be read in its own tone.':('Reading '+TONES[tr[0]].adv+' — '+TONES[tr[0]].desc.toLowerCase()+'.'));
+    });
+    toneRow.appendChild(b);
+  });
+  melSel.addEventListener('change',function(){
+    var v=melSel.value;settings().melody=v;
+    if(v!=='generated'&&MELODIES[v]){settings().root=MELODIES[v].root;settings().tempo=MELODIES[v].tempo;}
+    settings().preset='custom';persist();syncStudio();
+    if(v!=='generated')toast(MELODIES[v].label+' loaded — key and tempo tuned to the piece.');
+  });
+  function bind(id,key,isNum,valEl,fmt){
+    var el=document.getElementById(id);
+    el.addEventListener(el.type==='checkbox'?'change':'input',function(){
+      settings()[key]=el.type==='checkbox'?el.checked:(isNum?+el.value:el.value);
+      settings().preset='custom';persist();syncStudio(true);
+    });
+  }
+  bind('ctlTempo','tempo',true);bind('ctlRoot','root',false);bind('ctlScale','scale',false);
+  bind('ctlInstr','instr',false);bind('ctlMap','map',false);bind('ctlSwing','swing',true);
+  bind('ctlVol','vol',true);bind('ctlDrums','drums',false);
+  syncStudio();
+}
+function syncStudio(skipControls){
+  var s=settings();
+  document.querySelectorAll('.preset-btn').forEach(function(b){
+    var p=PRESETS[b.dataset.preset];
+    var match=p&&['tempo','scale','root','instr','drums','swing','map','vol','melody'].every(function(k){return p[k]===s[k];});
+    b.classList.toggle('active',!!match);
+  });
+  document.querySelectorAll('.tone-btn').forEach(function(b){b.classList.toggle('active',(s.tone||'auto')===b.dataset.tone);});
+  var mn=document.getElementById('melodyNote');
+  if(s.melody&&s.melody!=='generated'&&MELODIES[s.melody]){
+    var m=MELODIES[s.melody];
+    mn.className='melody-note on';
+    mn.innerHTML='♪ Playing through <strong>'+m.label+'</strong> by '+m.composer+' ('+m.year+'), a public-domain composition — <a href="'+m.link+'" target="_blank" rel="noopener">'+m.linkLabel+' ↗</a>. Each word steps through the score; sentence length still shapes the phrasing — Sparks accent, Crescendos swell, and every sentence break is a rest. Pitch mapping and scale rest while a score is loaded.';
+  }else{mn.className='melody-note';mn.innerHTML='';}
+  if(!skipControls){
+    document.getElementById('ctlTempo').value=s.tempo;
+    document.getElementById('ctlRoot').value=s.root;
+    document.getElementById('ctlScale').value=s.scale;
+    document.getElementById('ctlInstr').value=s.instr;
+    document.getElementById('ctlMelody').value=s.melody||'generated';
+    document.getElementById('ctlMap').value=s.map;
+    document.getElementById('ctlSwing').value=s.swing;
+    document.getElementById('ctlVol').value=s.vol;
+    document.getElementById('ctlDrums').checked=!!s.drums;
+  }
+  document.getElementById('tempoVal').textContent=s.tempo+' BPM';
+  document.getElementById('swingVal').textContent=s.swing+'%';
+  document.getElementById('volVal').textContent=s.vol+'%';
+  if(live.graph)live.graph.master.gain.value=(s.vol/100)*0.9;
+}
+
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write Music — The Analog Practice Packet</title>
+<meta name="description" content="A printable pen-paper-and-highlighter companion to the Write Music sentence sound lab: read-aloud passages, highlighter heat maps, sentence skylines, and writing prompts.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖍️</text></svg>">
+<style>
+/* ============================================================
+   WRITE MUSIC — ANALOG PRACTICE PACKET (print-first companion)
+   US Letter · color legend keyed to real highlighters ·
+   no italics in titles or headings.
+   ============================================================ */
+:root{
+  --ink:#1C2B22; --muted:#5F7266; --faint:#93A398;
+  --forest:#12351F; --green:#2F5D46; --line:#C9CEC2; --paper:#FFFDF6;
+  --hl-1:#FFE08A; --hl-1-ink:#6B4E00;
+  --hl-2:#A9D9F0; --hl-2-ink:#0F4C63;
+  --hl-3:#BFE0A8; --hl-3-ink:#2E521B;
+  --hl-4:#F7B8C4; --hl-4-ink:#7C2440;
+  --hl-5:#F49B7A; --hl-5-ink:#7A2A10;
+}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;padding:0}
+body{background:#E8E4D6;color:var(--ink);font-family:Georgia,"Iowan Old Style",serif;line-height:1.5;font-size:13.5px}
+h1,h2,h3,h4{font-style:normal;font-weight:700;color:var(--forest);line-height:1.15;font-family:Georgia,serif}
+.sans{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+
+/* screen chrome (hidden in print) */
+.toolbar{position:sticky;top:0;z-index:10;background:var(--forest);color:#FFF6D8;padding:12px 20px;display:flex;gap:12px 14px;align-items:center;flex-wrap:wrap;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+.toolbar .note{min-width:260px}
+@media screen and (max-width:900px){.page{width:auto;margin:12px;padding:.55in .5in}}
+.toolbar strong{font-size:15px}
+.toolbar .note{font-size:12.5px;color:#B9D2BC;flex:1}
+.toolbar button,.toolbar a{background:#FFF6D8;color:var(--forest);border:none;border-radius:999px;padding:9px 18px;font-size:13.5px;font-weight:700;cursor:pointer;text-decoration:none;font-family:inherit}
+
+/* pages */
+.page{background:var(--paper);width:8.5in;min-height:10.6in;margin:20px auto;padding:.7in .75in;box-shadow:0 10px 30px rgba(0,0,0,.15);position:relative;display:flow-root}
+.pagenum{position:absolute;bottom:.35in;right:.75in;font-size:10px;color:var(--faint);font-family:-apple-system,sans-serif}
+.pagefoot{position:absolute;bottom:.35in;left:.75in;font-size:10px;color:var(--faint);font-family:-apple-system,sans-serif}
+@media print{
+  body{background:#fff}
+  .toolbar{display:none}
+  .page{width:auto;min-height:0;margin:0;padding:0;box-shadow:none;page-break-after:always}
+  .page:last-child{page-break-after:auto}
+  @page{size:letter;margin:15mm 16mm 18mm}
+}
+
+/* shared bits */
+.kicker{display:inline-block;font-family:-apple-system,sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green);border:1.5px solid var(--green);border-radius:999px;padding:3px 12px;margin-bottom:10px}
+.rule{border:none;border-top:2px solid var(--forest);margin:10px 0 16px}
+.small{font-size:11.5px;color:var(--muted)}
+.box{border:1.5px solid var(--ink);border-radius:10px;padding:12px 14px;margin:12px 0}
+.namefield{display:flex;gap:24px;margin:18px 0 6px;font-family:-apple-system,sans-serif;font-size:12px;color:var(--muted)}
+.namefield span{flex:1;border-bottom:1.5px solid var(--ink);padding-bottom:2px}
+.checkitem{display:flex;gap:8px;align-items:flex-start;margin:5px 0;font-size:12.5px}
+.checkbox{flex:none;width:13px;height:13px;border:1.5px solid var(--ink);border-radius:3px;margin-top:2px}
+
+/* highlight chips + marked text */
+.chip{display:inline-block;border-radius:999px;padding:2px 11px;font-family:-apple-system,sans-serif;font-size:11.5px;font-weight:700}
+.c1{background:var(--hl-1);color:var(--hl-1-ink)} .c2{background:var(--hl-2);color:var(--hl-2-ink)}
+.c3{background:var(--hl-3);color:var(--hl-3-ink)} .c4{background:var(--hl-4);color:var(--hl-4-ink)}
+.c5{background:var(--hl-5);color:var(--hl-5-ink)}
+.hl{padding:1px 3px;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.h1x{background:var(--hl-1)} .h2x{background:var(--hl-2)} .h3x{background:var(--hl-3)} .h4x{background:var(--hl-4)} .h5x{background:var(--hl-5)}
+sup.wc{font-family:-apple-system,sans-serif;font-size:8.5px;font-weight:700;color:var(--ink)}
+
+/* legend table */
+table.legend{width:100%;border-collapse:collapse;margin:10px 0;font-size:12.5px}
+table.legend th,table.legend td{border:1.5px solid var(--ink);padding:7px 10px;text-align:left;vertical-align:top}
+table.legend th{font-family:-apple-system,sans-serif;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;background:#EFEBDD}
+
+/* passages */
+.passage{font-size:14.5px;line-height:2.35;margin:12px 0}
+.passage p{margin:0 0 14px}
+.passage-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:4px}
+.passage-head h3{margin:0;font-size:19px}
+.passage-head .meta{font-family:-apple-system,sans-serif;font-size:11.5px;color:var(--muted)}
+.tonechip{font-family:-apple-system,sans-serif;font-size:11px;font-weight:700;border:1.5px solid var(--forest);color:var(--forest);border-radius:999px;padding:2px 11px}
+
+/* tally + skyline */
+table.tally{border-collapse:collapse;font-family:-apple-system,sans-serif;font-size:11px;margin:8px 0}
+table.tally td,table.tally th{border:1.5px solid var(--ink);padding:5px 8px;text-align:center;min-width:58px}
+table.tally th{background:#EFEBDD;font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+table.tally td.blank{height:24px}
+.skyline{margin:10px 0 4px}
+.skyline .sk-row{display:flex;align-items:center;gap:6px;margin:3px 0}
+.sk-label{font-family:-apple-system,sans-serif;font-size:9.5px;color:var(--muted);width:24px;text-align:right;flex:none}
+.sk-cells{display:flex;flex:1}
+.sk-cells i{display:block;height:15px;flex:1;border:1px solid #9AA79B;border-left:none}
+.sk-cells i:first-child{border-left:1px solid #9AA79B}
+.sk-cells i.t5{border-right:1.5px solid var(--ink)}
+.sk-scale{display:flex;margin-left:30px;font-family:-apple-system,sans-serif;font-size:8.5px;color:var(--faint)}
+.sk-scale span{flex:1;text-align:right}
+/* ruled writing lines */
+.lines{margin:8px 0;border-bottom:1.2px solid #8FA093;background:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,#8FA093 27px,#8FA093 28.2px)}
+.lines.n3{height:85px}.lines.n4{height:113px}.lines.n5{height:141px}.lines.n6{height:170px}.lines.n8{height:226px}.lines.n10{height:282px}
+
+/* tone cards */
+.tonegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.tonecard{border:1.5px solid var(--ink);border-radius:10px;padding:10px 12px}
+.tonecard h4{margin:0 0 4px;font-size:14px}
+.tonecard p{margin:0;font-size:11.5px;color:var(--muted);line-height:1.5}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.footer-note{font-size:10px;color:var(--muted);line-height:1.55;border-top:1px solid var(--line);padding-top:10px;margin-top:16px}
+ol.steps{padding-left:20px;font-size:12.5px}
+ol.steps li{margin-bottom:7px}
+.answer{font-family:-apple-system,sans-serif;font-size:11.5px;line-height:1.7}
+.answer b{color:var(--forest)}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <strong>🖍️ The Analog Practice Packet</strong>
+  <span class="note">12 pages, US Letter. Print in color if you can — the key and worked example use the highlighter colors. Black-and-white works too: students supply the color.</span>
+  <button onclick="window.print()">🖨 Print / Save as PDF</button>
+  <a href="index.html">← Back to the lab</a>
+</div>
+
+<!-- ================= PAGE 1 · COVER ================= -->
+<div class="page">
+  <span class="kicker">Write Music · Pen, Paper, and Highlighters</span>
+  <h1 style="font-size:38px;margin:6px 0 4px">The Analog<br>Practice Packet</h1>
+  <hr class="rule">
+  <p style="font-size:15px;max-width:44em">Gary Provost taught writers a simple secret: <strong>sentence length is rhythm</strong>. Vary it, and writing sings. In this packet you will learn to see that rhythm with five highlighters, hear it by reading aloud, and build it into your own writing — no screen required. As Provost put it: "Don't just write words. Write music."</p>
+
+  <div class="namefield sans">
+    <span>Name</span><span>Class</span><span>Date</span>
+  </div>
+
+  <div class="box">
+    <h3 style="margin:0 0 8px;font-size:15px">What you need</h3>
+    <div class="checkitem"><span class="checkbox"></span>A pen or pencil</div>
+    <div class="checkitem"><span class="checkbox"></span>Five highlighters: <strong>yellow · blue · green · pink · orange</strong> (or any five colors — just keep them consistent)</div>
+    <div class="checkitem"><span class="checkbox"></span>Your voice, and somewhere you can read aloud (a whisper counts)</div>
+    <div class="checkitem"><span class="checkbox"></span>Optional: a partner for the listening game on page 11</div>
+  </div>
+
+  <div class="box">
+    <h3 style="margin:0 0 8px;font-size:15px">What you will practice</h3>
+    <ol class="steps" style="margin:0">
+      <li><strong>Count</strong> — measure every sentence in words.</li>
+      <li><strong>Color</strong> — highlight each sentence by its length band.</li>
+      <li><strong>Chart</strong> — draw the sentence skyline and see the shape of the prose.</li>
+      <li><strong>Perform</strong> — read the passage aloud in its tone, letting punctuation set the breath.</li>
+      <li><strong>Compose</strong> — write your own paragraphs with deliberate rhythm.</li>
+    </ol>
+  </div>
+
+  <p class="small">This packet is the paper companion to <strong>Write Music — The Sentence Sound Lab</strong>, a free browser activity where the same passages play as music. The skill is the same with or without the screen: hear what your sentences are doing.</p>
+  <div class="pagefoot">Write Music · The Analog Practice Packet</div>
+  <span class="pagenum">1</span>
+</div>
+
+<!-- ================= PAGE 2 · THE KEY ================= -->
+<div class="page">
+  <span class="kicker">The System</span>
+  <h2 style="font-size:26px;margin:4px 0 4px">The Highlighter Key</h2>
+  <hr class="rule">
+  <p><strong>Counting rules.</strong> A <strong>sentence</strong> ends at a period, question mark, or exclamation point (an abbreviation like "Mr." does not end one). A <strong>word</strong> is anything you would say as a word — count "F-D-R" as one, count "well-worn" as one. Close counts count: if you and a friend get 26 and 27, you are both right enough.</p>
+
+  <table class="legend">
+    <tr><th style="width:110px">Highlighter</th><th style="width:105px">Band name</th><th style="width:90px">Length</th><th>What it does to the ear</th></tr>
+    <tr><td><span class="chip c1">Yellow</span></td><td><strong>Spark</strong></td><td>1–3 words</td><td>A jab. A gasp. The cymbal crash that stops the reader cold.</td></tr>
+    <tr><td><span class="chip c2">Blue</span></td><td><strong>Step</strong></td><td>4–7 words</td><td>Plain and quick — the walking beat of clear prose.</td></tr>
+    <tr><td><span class="chip c3">Green</span></td><td><strong>Stride</strong></td><td>8–14 words</td><td>The workhorse. Most healthy sentences live here.</td></tr>
+    <tr><td><span class="chip c4">Pink</span></td><td><strong>Wave</strong></td><td>15–24 words</td><td>Momentum builds — clauses stack and the phrase starts to roll.</td></tr>
+    <tr><td><span class="chip c5">Orange</span></td><td><strong>Crescendo</strong></td><td>25+ words</td><td>The long roll of the drums. Save it for the idea that earns it.</td></tr>
+  </table>
+
+  <h3 style="font-size:16px;margin:16px 0 6px">Worked example — already highlighted for you</h3>
+  <p class="small" style="margin-top:0">Read it aloud. Feel the first paragraph drone, and the second one sing. The little numbers are the word counts.</p>
+  <div class="passage" style="line-height:2.05;font-size:13.5px">
+    <p><span class="hl h2x">Read this line out loud.<sup class="wc"> 5</sup></span> <span class="hl h2x">Now read this one too.<sup class="wc"> 5</sup></span> <span class="hl h2x">Hear how they both march?<sup class="wc"> 5</sup></span> <span class="hl h2x">Each step lands the same.<sup class="wc"> 5</sup></span> <span class="hl h2x">The beat never once changes.<sup class="wc"> 5</sup></span> <span class="hl h2x">Your ear begins to drift.<sup class="wc"> 5</sup></span></p>
+    <p><span class="hl h1x">Now, listen.<sup class="wc"> 2</sup></span> <span class="hl h2x">A word can stop you.<sup class="wc"> 5</sup></span> <span class="hl h1x">Short.<sup class="wc"> 1</sup></span> <span class="hl h5x">Then, just when the rhythm threatens to lull you back to sleep, a long sentence comes rolling through the paragraph like a wave that has been gathering strength offshore all afternoon, building and building until it finally breaks across the page.<sup class="wc"> 41</sup></span> <span class="hl h1x">Then silence.<sup class="wc"> 2</sup></span> <span class="hl h1x">Three words remain.<sup class="wc"> 3</sup></span> <span class="hl h1x">That is music.<sup class="wc"> 3</sup></span></p>
+  </div>
+  <p class="small"><strong>Printing in black and white?</strong> No problem — this page is the only one that needs color. Copy the band names above onto your own highlighters and the rest of the packet is yours to paint.</p>
+  <div class="pagefoot">Write Music · The Analog Practice Packet</div>
+  <span class="pagenum">2</span>
+</div>
+
+<!-- ================= PAGE 3 · METHOD + TONES ================= -->
+<div class="page">
+  <span class="kicker">The Method</span>
+  <h2 style="font-size:26px;margin:4px 0 4px">Count, Color, Chart, Perform</h2>
+  <hr class="rule">
+  <ol class="steps">
+    <li><strong>Count.</strong> Read the passage once silently. Write the word count above the end of every sentence.</li>
+    <li><strong>Color.</strong> Highlight each sentence in its band color. Work sentence by sentence — the colors are the point, not speed.</li>
+    <li><strong>Chart.</strong> In the skyline grid, shade one box per word for each sentence (use the band color for the whole bar). The skyline is the shape of the writing: flat rows drone, jagged rows sing.</li>
+    <li><strong>Tally and read the shape.</strong> Fill in the tally. One color everywhere? A stuck record. A long orange bar breaking on a yellow one? A crescendo and its cymbal.</li>
+    <li><strong>Perform.</strong> Read the passage aloud <strong>twice</strong> — once flat on purpose, once in the tone printed at the top of the page, using the marks below. The difference you hear is the skill.</li>
+  </ol>
+
+  <div class="box">
+    <h3 style="margin:0 0 6px;font-size:15px">Breath marks — the analog synthesizer</h3>
+    <p style="margin:0;font-size:12.5px">Mark your text before performing: <strong>/</strong> short pause &nbsp;·&nbsp; <strong>//</strong> long breath &nbsp;·&nbsp; <u>underline</u> a word to punch it &nbsp;·&nbsp; <strong>~</strong> let the ending trail off. Punctuation is where the music breathes: every period is at least a <strong>/</strong>.</p>
+  </div>
+
+  <h3 style="font-size:16px;margin:14px 0 4px">The six reading tones</h3>
+  <div class="tonegrid">
+    <div class="tonecard"><h4>Passionate</h4><p>Quick pace. Punch the first word of every sentence. Barely pause at periods (<strong>/</strong> at most). Let long sentences grow louder as they roll.</p></div>
+    <div class="tonecard"><h4>Matter-of-fact</h4><p>Steady pace, even volume, no drama. The same small <strong>/</strong> at every period, like a metronome. Let the plainness be the style.</p></div>
+    <div class="tonecard"><h4>Solemn</h4><p>Slow and low. A full <strong>//</strong> at every period, two at paragraph breaks. Slow down even more on the last few words of a long sentence.</p></div>
+    <div class="tonecard"><h4>Suspenseful</h4><p>Quiet, clipped, uneven. Snap the short sentences. Hold some pauses too long on purpose. Lean into every question.</p></div>
+    <div class="tonecard"><h4>Wistful</h4><p>Gentle and unhurried. Linger on commas. Let every sentence ending soften and trail (<strong>~</strong>). Sound like remembering.</p></div>
+    <div class="tonecard"><h4>Playful</h4><p>Quick and light. Bounce the short sentences like a ball. Pitch up, land the last word of each sentence with a grin.</p></div>
+  </div>
+  <p class="small">Same words, different reading — tone changes tempo, pauses, and punch. That is rhythm you control with your voice, exactly as writers control it with sentence length.</p>
+  <div class="pagefoot">Write Music · The Analog Practice Packet</div>
+  <span class="pagenum">3</span>
+</div>
+
+<!-- ================= PAGES 4–7 · READ-ALOUDS ================= -->
+<div class="page">
+  <span class="kicker">Read-Aloud No. 1</span>
+  <div class="passage-head"><h3>Ernest Hemingway — The Sun Also Rises</h3><span class="meta">1926 · public domain</span><span class="tonechip">Read matter-of-factly</span></div>
+  <hr class="rule">
+  <div class="passage">
+    <p>The road came out from the shadow of the woods into the hot sun. Ahead was a river-valley. Beyond the river was a steep hill. There was a field of buckwheat on the hill. We saw a white house under some trees on the hillside. It was very hot and we stopped under some trees beside a dam that crossed the river.</p>
+    <p>While I had him on, several trout had jumped at the falls. As soon as I baited up and dropped in again I hooked another and brought him in the same way. In a little while I had six. They were all about the same size. I laid them out, side by side, all their heads pointing the same way, and looked at them. They were beautifully colored and firm and hard from the cold water.</p>
+  </div>
+  <table class="tally"><tr><th>Yellow · Spark</th><th>Blue · Step</th><th>Green · Stride</th><th>Pink · Wave</th><th>Orange · Cresc.</th></tr><tr><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr></table>
+  <div class="skyline" data-rows="12"></div>
+  <p class="small" style="margin:4px 0 8px">Skyline: one row per sentence, shade one box per word (12 sentences).</p>
+  <p style="font-size:12.5px;margin:6px 0 2px"><strong>Listen for:</strong> almost everything is a Step or a Stride — a level, deliberate beat. Where does Hemingway let a sentence run longer, and what is happening in the scene when he does?</p>
+  <div class="lines n3"></div>
+  <div class="pagefoot">Write Music · The Analog Practice Packet</div>
+  <span class="pagenum">4</span>
+</div>
+
+<div class="page">
+  <span class="kicker">Read-Aloud No. 2</span>
+  <div class="passage-head"><h3>Abraham Lincoln — The Gettysburg Address</h3><span class="meta">1863 · Bliss copy · public domain</span><span class="tonechip">Read solemnly</span></div>
+  <hr class="rule">
+  <div class="passage" style="line-height:2.2;font-size:13.5px">
+    <p>Four score and seven years ago our fathers brought forth on this continent, a new nation, conceived in Liberty, and dedicated to the proposition that all men are created equal. Now we are engaged in a great civil war, testing whether that nation, or any nation so conceived and so dedicated, can long endure. We are met on a great battle-field of that war. We have come to dedicate a portion of that field, as a final resting place for those who here gave their lives that that nation might live. It is altogether fitting and proper that we should do this.</p>
+    <p>But, in a larger sense, we can not dedicate—we can not consecrate—we can not hallow—this ground. The brave men, living and dead, who struggled here, have consecrated it, far above our poor power to add or detract. The world will little note, nor long remember what we say here, but it can never forget what they did here. It is for us the living, rather, to be dedicated here to the unfinished work which they who fought here have thus far so nobly advanced. It is rather for us to be here dedicated to the great task remaining before us—that from these honored dead we take increased devotion to that cause for which they gave the last full measure of devotion—that we here highly resolve that these dead shall not have died in vain—that this nation, under God, shall have a new birth of freedom—and that government of the people, by the people, for the people, shall not perish from the earth.</p>
+  </div>
+  <table class="tally"><tr><th>Yellow · Spark</th><th>Blue · Step</th><th>Green · Stride</th><th>Pink · Wave</th><th>Orange · Cresc.</th></tr><tr><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr></table>
+  <p style="font-size:12.5px;margin:8px 0 2px"><strong>Listen for:</strong> ten sentences, nearly every band used. Find the shortest sentence — the rest beat — and mark a <strong>//</strong> before the final sentence, which is the longest thing in the speech. Why does Lincoln save it for last?</p>
+  <div class="lines n3"></div>
+  <div class="pagefoot">Write Music · The Analog Practice Packet</div>
+  <span class="pagenum">5</span>
+</div>
+
+<div class="page">
+  <span class="kicker">Read-Aloud No. 3</span>
+  <div class="passage-head"><h3>Edgar Allan Poe — The Tell-Tale Heart</h3><span class="meta">1843 · public domain</span><span class="tonechip">Read suspensefully</span></div>
+  <hr class="rule">
+  <div class="passage">
+    <p>True!—nervous—very, very dreadfully nervous I had been and am; but why will you say that I am mad? The disease had sharpened my senses—not destroyed—not dulled them. Above all was the sense of hearing acute. I heard all things in the heaven and in the earth. I heard many things in hell. How, then, am I mad? Hearken! and observe how healthily—how calmly I can tell you the whole story.</p>
+  </div>
+  <table class="tally"><tr><th>Yellow · Spark</th><th>Blue · Step</th><th>Green · Stride</th><th>Pink · Wave</th><th>Orange · Cresc.</th></tr><tr><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr></table>
+  <div class="skyline" data-rows="7"></div>
+  <p class="small" style="margin:4px 0 8px">Skyline: 7 sentences. Careful — a dash glued to an exclamation ("True!—nervous") does not end the sentence; the narrator is interrupting himself.</p>
+  <p style="font-size:12.5px;margin:6px 0 2px"><strong>Listen for:</strong> the rhythm itself is a nervous heartbeat. Where do the dashes make you stumble on purpose? Mark uneven pauses — some sudden, some held too long — and perform the unraveling.</p>
+  <div class="lines n4"></div>
+  <div class="pagefoot">Write Music · The Analog Practice Packet</div>
+  <span class="pagenum">6</span>
+</div>
+
+<div class="page">
+  <span class="kicker">Read-Aloud No. 4</span>
+  <div class="passage-head"><h3>Kate Chopin — The Story of an Hour</h3><span class="meta">1894 · public domain</span><span class="tonechip">Read passionately</span></div>
+  <hr class="rule">
+  <p class="small">Context: Mrs. Mallard has just been told — wrongly, it will turn out — that her husband is dead. Alone in her room, she discovers what she feels is not only grief.</p>
+  <div class="passage">
+    <p>And yet she had loved him—sometimes. Often she had not. What did it matter! What could love, the unsolved mystery, count for in face of this possession of self-assertion which she suddenly recognized as the strongest impulse of her being! “Free! Body and soul free!” she kept whispering.</p>
+  </div>
+  <table class="tally"><tr><th>Yellow · Spark</th><th>Blue · Step</th><th>Green · Stride</th><th>Pink · Wave</th><th>Orange · Cresc.</th></tr><tr><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr></table>
+  <div class="skyline" data-rows="6"></div>
+  <p class="small" style="margin:4px 0 8px">Skyline: 6 sentences (count “Free!” as its own one-word sentence).</p>
+  <p style="font-size:12.5px;margin:6px 0 2px"><strong>Listen for:</strong> the Waves collapse into Sparks at the exact moment feeling breaks through. Perform the swell on the 26-word sentence, then let "Free!" crack like the cymbal it is.</p>
+  <div class="lines n4"></div>
+  <div class="pagefoot">Write Music · The Analog Practice Packet</div>
+  <span class="pagenum">7</span>
+</div>
+
+<!-- ================= PAGE 8 · CHALLENGE ================= -->
+<div class="page">
+  <span class="kicker">Challenge Round</span>
+  <h2 style="font-size:24px;margin:4px 0 4px">Two Harder Skylines</h2>
+  <hr class="rule">
+  <div class="passage-head"><h3>Virginia Woolf — Mrs. Dalloway</h3><span class="meta">1925 · public domain</span><span class="tonechip">Read playfully</span></div>
+  <div class="passage" style="line-height:2.1">
+    <p>Mrs. Dalloway said she would buy the flowers herself.</p>
+    <p>For Lucy had her work cut out for her. The doors would be taken off their hinges; Rumpelmayer’s men were coming. And then, thought Clarissa Dalloway, what a morning—fresh as if issued to children on a beach.</p>
+  </div>
+  <p style="font-size:12.5px;margin:2px 0 12px"><strong>Trap to notice:</strong> "Mrs." does not end a sentence. Count carefully, color, and read it with a lift — Woolf is having fun.</p>
+
+  <div class="passage-head"><h3>Herman Melville — Moby-Dick</h3><span class="meta">1851 · public domain</span><span class="tonechip">Read wistfully</span></div>
+  <div class="passage" style="line-height:2.1">
+    <p>Call me Ishmael. Some years ago—never mind how long precisely—having little or no money in my purse, and nothing particular to interest me on shore, I thought I would sail about a little and see the watery part of the world. It is a way I have of driving off the spleen and regulating the circulation. Whenever I find myself growing grim about the mouth; whenever it is a damp, drizzly November in my soul; whenever I find myself involuntarily pausing before coffin warehouses, and bringing up the rear of every funeral I meet; and especially whenever my hypos get such an upper hand of me, that it requires a strong moral principle to prevent me from deliberately stepping into the street, and methodically knocking people’s hats off—then, I account it high time to get to sea as soon as I can. This is my substitute for pistol and ball.</p>
+  </div>
+  <p style="font-size:12.5px;margin:2px 0"><strong>The monster:</strong> one of these sentences is 87 words long — your skyline row will run off the grid. When a bar maxes out, write the number at the end of the row instead. Three words open the book. Why?</p>
+  <div class="lines n3"></div>
+  <div class="pagefoot">Write Music · The Analog Practice Packet</div>
+  <span class="pagenum">8</span>
+</div>
+
+<!-- ================= PAGE 9 · WRITING PROMPTS 1–2 ================= -->
+<div class="page">
+  <span class="kicker">Now You Write · Prompt 1 and 2</span>
+  <h2 style="font-size:24px;margin:4px 0 4px">The Stuck Record — and Breaking It</h2>
+  <hr class="rule">
+  <h3 style="font-size:15px;margin:8px 0 4px">Prompt 1 — Write the drone on purpose</h3>
+  <p style="font-size:12.5px;margin:0 0 6px">Describe your walk to school, your lunch, or your morning — in <strong>six sentences of exactly the same length</strong> (pick 5, 6, or 7 words). Read it aloud. Feel your own ear drift.</p>
+  <div class="lines n6"></div>
+  <h3 style="font-size:15px;margin:14px 0 4px">Prompt 2 — Break the record</h3>
+  <p style="font-size:12.5px;margin:0 0 6px">Rewrite the same moment so it sings: combine two sentences into one long one, cut one down to three words or fewer, and end on a Spark. Then highlight both versions — the before should be one color; the after should be at least three.</p>
+  <div class="lines n8"></div>
+  <table class="tally" style="margin-top:10px"><tr><th></th><th>Yellow</th><th>Blue</th><th>Green</th><th>Pink</th><th>Orange</th></tr><tr><td class="sans" style="font-size:10px">BEFORE</td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr><tr><td class="sans" style="font-size:10px">AFTER</td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr></table>
+  <div class="pagefoot">Write Music · The Analog Practice Packet</div>
+  <span class="pagenum">9</span>
+</div>
+
+<!-- ================= PAGE 10 · PROMPTS 3–4 ================= -->
+<div class="page">
+  <span class="kicker">Now You Write · Prompt 3 and 4</span>
+  <h2 style="font-size:24px;margin:4px 0 4px">The Crescendo, and Stealing the Rhythm</h2>
+  <hr class="rule">
+  <h3 style="font-size:15px;margin:8px 0 4px">Prompt 3 — Build a crescendo, then drop a spark</h3>
+  <p style="font-size:12.5px;margin:0 0 6px">Pick something completely ordinary — a vending machine, a bus stop, the last minute of class. Write <strong>one deliberately long sentence (25+ words)</strong> that rolls and builds like Provost's wave. Then follow it with a sentence of <strong>three words or fewer</strong>. Read it aloud with a <strong>//</strong> between them.</p>
+  <div class="lines n6"></div>
+  <h3 style="font-size:15px;margin:14px 0 4px">Prompt 4 — Steal the rhythm, keep your own words</h3>
+  <p style="font-size:12.5px;margin:0 0 6px">Below is the rhythm skeleton of the worked example on page 2 — only the word counts. Write your own paragraph about anything you like, matching each target as you go. You are borrowing the music, not the words.</p>
+  <div class="box sans" style="font-size:13px;letter-spacing:.04em;text-align:center"><strong>5 · 5 · 5 · 5 · 5 · 5 &nbsp;//&nbsp; 2 · 5 · 1 · 25+ · 2 · 3 · 3</strong></div>
+  <div class="lines n8"></div>
+  <p class="small">Then highlight it. If you matched the skeleton, your colors should match page 2's worked example almost exactly.</p>
+  <div class="pagefoot">Write Music · The Analog Practice Packet</div>
+  <span class="pagenum">10</span>
+</div>
+
+<!-- ================= PAGE 11 · PERFORMANCE + PARTNER ================= -->
+<div class="page">
+  <span class="kicker">Perform It · Prompt 5</span>
+  <h2 style="font-size:24px;margin:4px 0 4px">The Reading Is Part of the Writing</h2>
+  <hr class="rule">
+  <h3 style="font-size:15px;margin:8px 0 4px">Prompt 5 — Score your own paragraph</h3>
+  <p style="font-size:12.5px;margin:0 0 6px">Take your best paragraph from pages 9–10. Choose a tone card from page 3 and write its name here: <span style="display:inline-block;width:150px;border-bottom:1.5px solid var(--ink)">&nbsp;</span></p>
+  <p style="font-size:12.5px;margin:0 0 6px">Mark the paragraph like a musical score: <strong>/</strong> and <strong>//</strong> for breaths, <u>underlines</u> for punched words, <strong>~</strong> for trail-offs. Then perform it aloud twice.</p>
+
+  <div class="box">
+    <h3 style="margin:0 0 6px;font-size:14px">Partner listening game</h3>
+    <p style="font-size:12px;margin:0 0 8px">Read your paragraph to a partner who <strong>cannot see the page</strong>. As they listen, they draw one dash per sentence: a short dash for a short sentence, a long dash for a long one. Then compare their dashes to your highlighting. Could they hear your rhythm? Circle one: &nbsp;<strong>YES — clearly</strong> &nbsp;·&nbsp; <strong>MOSTLY</strong> &nbsp;·&nbsp; <strong>NOT YET</strong></p>
+    <div class="lines n3" style="margin:0"></div>
+  </div>
+
+  <h3 style="font-size:15px;margin:14px 0 4px">Reflect</h3>
+  <p style="font-size:12.5px;margin:0 0 6px">Which author's rhythm from this packet do you want to steal for your own writing, and for what kind of moment? What is one revision move — combine, cut, crescendo, spark — you will use in your next real assignment?</p>
+  <div class="lines n6"></div>
+  <div class="pagefoot">Write Music · The Analog Practice Packet</div>
+  <span class="pagenum">11</span>
+</div>
+
+<!-- ================= PAGE 12 · ANSWER KEY + CREDITS ================= -->
+<div class="page">
+  <span class="kicker">Answer Key and Teacher Notes</span>
+  <h2 style="font-size:24px;margin:4px 0 4px">Check Your Counts</h2>
+  <hr class="rule">
+  <p class="small">Counts may differ by one or two on dash-joined or hyphenated words — that is fine. Bands: Y 1–3 · B 4–7 · G 8–14 · P 15–24 · O 25+.</p>
+  <div class="answer">
+    <p><b>Hemingway (p. 4), 12 sentences:</b> 14 G · 4 B · 7 B · 9 G · 11 G · 17 P — 12 G · 20 P · 7 B · 7 B · 18 P · 12 G. Tally: 0 Y, 4 B, 5 G, 3 P, 0 O.</p>
+    <p><b>Lincoln (p. 5), 10 sentences:</b> 30 O · 24 P · 10 G · 27 O · 11 G · 19 P · 21 P · 21 P · 26 O · 82 O. Tally: 0 Y, 0 B, 2 G, 4 P, 4 O. The rest beat is "It is altogether fitting and proper that we should do this."</p>
+    <p><b>Poe (p. 6), 7 sentences:</b> 20 P · 11 G · 8 G · 11 G · 6 B · 5 B · 14 G. Tally: 0 Y, 2 B, 4 G, 1 P, 0 O.</p>
+    <p><b>Chopin (p. 7), 6 sentences:</b> 7 B · 4 B · 4 B · 26 O · 1 Y · 7 B. Tally: 1 Y, 4 B, 0 G, 0 P, 1 O.</p>
+    <p><b>Woolf (p. 8), 4 sentences:</b> 9 G · 9 G · 12 G · 17 P.</p>
+    <p><b>Melville (p. 8), 5 sentences:</b> 3 Y · 40 O · 15 P · 87 O · 8 G.</p>
+  </div>
+
+  <div class="box">
+    <h3 style="margin:0 0 6px;font-size:14px">Teacher notes</h3>
+    <p style="font-size:11.5px;margin:0 0 6px"><strong>Timing:</strong> pages 1–3 as a mini-lesson (15 min); one read-aloud page per session (15–20 min); prompts 1–2 in one sitting (20 min); prompts 3–5 the next (25 min). <strong>Grouping:</strong> read-alouds work well in pairs — one performs, one follows the colors. <strong>Extension:</strong> students bring a paragraph from their own current draft, highlight it cold, and prescribe one revision move before rewriting. <strong>Digital companion:</strong> the same passages play as music (with tempo and tone matched to the reading) in the free browser lab — no accounts, nothing stored.</p>
+  </div>
+
+  <div class="footer-note">
+    <strong>Credit.</strong> The teaching principle — vary your sentence lengths and the writing sings — comes from Gary Provost's craft lesson in "100 Ways to Improve Your Writing" (1985); Provost's estate is not affiliated with this classroom adaptation. All passages are in the public domain: Hemingway, Poe, Dickens, Melville, and Woolf via Project Gutenberg; Lincoln follows the Bliss copy; Chopin via Wikisource.<br>
+    <strong>AI disclosure.</strong> This packet and its companion web lab were built for classroom use by <strong>Marc Watkins</strong>, University of Mississippi, with the help of an AI assistant (Claude); content reviewed by a human educator.<br>
+    <strong>License.</strong> CC BY 4.0 · marcwatkins.substack.com · Copy it, remix it, teach with it.
+  </div>
+  <div class="pagefoot">Write Music · The Analog Practice Packet</div>
+  <span class="pagenum">12</span>
+</div>
+
+<script>
+/* build the skyline grids: rows = sentences, 30 cells wide, heavy tick every 5 */
+document.querySelectorAll('.skyline').forEach(function(sk){
+  var rows=parseInt(sk.dataset.rows||'6',10),html='';
+  for(var r=1;r<=rows;r++){
+    html+='<div class="sk-row"><span class="sk-label">'+r+'</span><span class="sk-cells">';
+    for(var c=1;c<=30;c++)html+='<i'+(c%5===0?' class="t5"':'')+'></i>';
+    html+='</span></div>';
+  }
+  html+='<div class="sk-scale"><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span><span>30</span></div>';
+  sk.innerHTML=html;
+});
+</script>
+</body>
+</html>
